@@ -1,0 +1,167 @@
+/* ---------- Mapa de agentes (modo Mapa) ---------- */
+.view.mapa { display: flex; flex-direction: column; overflow: hidden; }
+.view.mapa[hidden] { display: none; }
+/* El canvas viejo ya no se usa (index.html todavía lo trae): oculto, igual que su zoom y la forma Anillo/Árbol. */
+#mapa-lienzo, .mapa-zoom, .mapa-forma { display: none !important; }
+.mapa-barra { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 6px;
+  flex-wrap: nowrap; padding: 14px 16px 8px; background: var(--bg); z-index: 2; }
+/* el lienzo se va por debajo de la barra con un degradé, no con un corte seco */
+.mapa-barra::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent)); }
+.view.mapa:has(#mapa-tablero2:not([hidden])) .mapa-barra::after { display: none; }
+.mapa-barra:has(#mapa-buscar:not([hidden])) { padding-bottom: 56px; }
+.mapa-cuenta { font-size: 15px; font-weight: 500; color: var(--fg); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mapa-cuenta.vivo { color: var(--ok); }
+.mapa-cuenta.mal { color: var(--bad); }
+.mapa-grow { flex: 1; }
+.mapa-lista .btn { min-height: 44px; }
+.mapa-vistas { flex: none; }
+.mapa-filtros { position: absolute; top: 100%; right: 8px; width: 260px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px; z-index: 4; }
+.mapa-filtros[hidden] { display: none; }
+.mapa-chips { display: flex; gap: 6px; flex: none; }
+.mapa-barra .seg, .mapa-barra .chip { position: relative; min-height: 36px; }
+.mapa-barra .seg::after, .mapa-barra .chip::after { content: ""; position: absolute; inset: -4px 0; }
+.mapa-barra .chip { padding: 0 12px; font-size: 13px; border: 0; }
+.mapa-barra .chip[aria-pressed="true"] { background: var(--raised-hover); color: var(--fg); }
+.mapa-lupa { width: 44px; padding: 0; }
+.mapa-lupa .i { width: 18px; height: 18px; }
+#mapa-buscar { position: absolute; left: 8px; right: 8px; bottom: 6px; }
+#mapa-buscar[hidden] { display: none; }
+.mapa-lista { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 128px 10px 90px;
+  display: flex; flex-direction: column; gap: 14px; z-index: 1; }
+.mapa-lista[hidden] { display: none; }
+.ml-grupo { position: relative; display: flex; flex-direction: column; }
+.ml-f { display: flex; align-items: stretch; position: relative; }
+.ml-gut { display: flex; flex: none; }
+.ml-niv { width: 20px; position: relative; flex: none; }
+.ml-niv.v::before, .ml-niv.t::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1.5px; background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ml-niv.t::after { content: ""; position: absolute; left: 9px; top: 50%; width: 11px; height: 1.5px; background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ml-niv.l::before { content: ""; position: absolute; left: 9px; top: 0; height: 50%; width: 11px; border-left: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-bottom-left-radius: 8px; }
+.ml-fila { flex: 1; min-width: 0; margin: 3px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 8px 12px; min-height: 44px;
+  border-radius: var(--r-m); border: 1px solid var(--vidrio-linea); background: var(--vidrio); box-shadow: inset 0 1px 0 var(--vidrio-arriba); color: var(--texto); font: 12.5px var(--sans); text-align: left; cursor: pointer; position: relative; z-index: 1; }
+.ml-fila:hover, .ml-mas:hover { background: var(--raised-hover); }
+.ml-ins { display: inline-flex; align-items: center; gap: 6px; grid-column: 1; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--texto-3); white-space: nowrap; }
+.ml-ins::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--origen); flex: none; }
+.ml-ins:has(.ml-orbe)::before { display: none; }
+.ml-fila b { grid-column: 1; font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.ml-der { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ml-meta { white-space: nowrap; color: var(--faint); font-size: 12px; }
+.ml-fila .ml-punto { margin: 0; }
+.ml-fila.corriendo .ml-punto { background: var(--ok); animation: pulse 2.8s var(--ease) infinite; }
+.ml-fila.fallo .ml-punto { background: var(--bad); } .ml-fila.sin .ml-punto { background: var(--warn); }
+.ml-fila.fin { color: var(--dim); } .ml-fila.elegido { background: var(--raised); }
+.ml-fila.atn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); box-shadow: inset 3px 0 0 var(--warn); }
+.ml-fila.atn .ml-punto { background: var(--warn); animation: none; }
+.ml-fila.recibe { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color: var(--accent); }
+.ml-fila.manda { border-color: var(--accent); }
+.ml-rayo { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 2; }
+.ml-mas { flex: 1; margin: 2px 0; padding: 4px 8px; min-height: 44px; border: 0; border-radius: 8px; background: none; color: var(--accent); font: 12px var(--sans); text-align: left; cursor: pointer; }
+.ml-atn { display: flex; flex-direction: column; gap: 6px; }
+.ml-atn-t { font-size: 12.5px; color: var(--warn); font-weight: 600; letter-spacing: .02em; }
+.ml-atn-i { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.ml-atn-i .ml-punto { grid-row: 1 / span 2; margin: 0; background: var(--warn); }
+.ml-atn-n { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ml-atn-p { grid-column: 2; font-size: 12.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ml-atn-i .btn { grid-row: 1 / span 2; grid-column: 3; min-height: 34px; }
+@media (prefers-reduced-motion: reduce) { .ml-rayo { display: none; } .ml-fila.corriendo .ml-punto { animation: none; } }
+.ml-card { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 8px; row-gap: 2px;
+  align-items: start; text-align: left; background: var(--raised); color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--origen, var(--line)) 80%, var(--line));
+  border-radius: 10px; padding: 8px 10px; position: relative; font: 12.5px var(--sans); cursor: pointer; }
+.ml-card > * { grid-column: 2; }
+.ml-punto { grid-column: 1; grid-row: 1; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%;
+  background: var(--faint); }
+.ml-card.corriendo .ml-punto { background: var(--ok); animation: pulse 2.8s var(--ease) infinite; }
+.ml-card.fallo .ml-punto { background: var(--bad); }
+.ml-card.sin .ml-punto { background: var(--warn); }
+.ml-card.fin { opacity: .75; color: var(--dim); }
+.ml-terminados { color: var(--dim); font-size: 12.5px; background: none; border: 0; padding: 8px 6px;
+  min-height: 44px; text-align: left; cursor: pointer; }
+.ml-card.elegido { border-color: var(--accent); }
+.ml-vacio { color: var(--dim); font-size: 13px; padding: 14px 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mapa-archivos { gap: 10px; }
+.ma-grupo { background: var(--vidrio); border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); padding: var(--e-2) var(--e-3); box-shadow: inset 0 1px 0 var(--vidrio-arriba); }
+.ma-cabeza { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ma-cabeza b { font-size: 13.5px; overflow-wrap: anywhere; }
+.ma-carpeta { color: var(--texto-3); font: 12px var(--mono); overflow-wrap: anywhere; }
+.ma-chips { display: flex; flex-direction: column; margin-top: var(--e-1); }
+/* una fila por toque: verbo fijo (sans) | agente/tarea con elipsis; el origen es un punto, como en las tarjetas del Tablero */
+.ma-chip { display: grid; grid-template-columns: 56px 8px minmax(0, 1fr); align-items: center; column-gap: var(--e-2); width: 100%; min-height: 44px; padding: 0 var(--e-1);
+  border: 0; border-top: 1px solid var(--vidrio-linea); background: none; color: var(--texto); font: 13px var(--sans); text-align: left; cursor: pointer; }
+.ma-chip:first-child { border-top: 0; }
+.ma-chip::before { content: ""; grid-column: 2; grid-row: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--origen, var(--texto-3)); }
+.ma-chip .ma-op { grid-column: 1; grid-row: 1; color: var(--texto-3); font: 12.5px var(--sans); white-space: nowrap; }
+.ma-chip span:not(.ma-op) { grid-column: 3; padding-right: 14px; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ma-chip:hover { background: color-mix(in oklab, var(--tinta) 6%, transparent); }
+.ma-chip.vivo::after { content: ""; position: absolute; right: var(--e-1); width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.ma-chip { position: relative; }
+@media (min-width: 820px) { .mapa-archivos { display: grid; grid-template-columns: 1fr 1fr; align-content: start; } }
+.mapa-ficha { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; border: 0;
+  border-top: 1px solid var(--line); background: var(--surface); padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  max-height: 72%; overflow-y: auto; font-size: 14px; z-index: 3; box-shadow: 0 -12px 32px color-mix(in srgb, var(--negro) 35%, transparent); }
+.mf-cab { position: sticky; top: 0; display: flex; align-items: flex-start; gap: 10px; padding: 14px 0 12px; background: var(--surface); }
+.mf-tit { flex: 1; min-width: 0; }
+.mf-tit b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mf-tit small { color: var(--dim); font-size: 12.5px; }
+.mf-x { width: 44px; min-height: 44px; padding: 0; flex: none; }
+.mf-x .i { width: 18px; height: 18px; }
+.mf-mono { font-family: var(--mono); font-size: 13px; }
+.mf-nota { color: var(--dim); font-size: 13px; margin: 0 0 10px; }
+.mapa-ficha dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0 0 14px; }
+.mapa-ficha dt { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+.mapa-ficha dd { margin: 0; color: var(--fg); word-break: break-word; }
+@media (min-width: 820px) { .view.mapa:has(#mapa-ficha:not([hidden])) .mapa-lista { padding-right: 412px; }
+  .mapa-ficha { left: auto; right: 16px; top: 76px; bottom: 16px; width: 380px; max-height: none; border: 1px solid var(--line); border-radius: 16px; } }
+/* Popover de la ficha: sale de la tarjeta o del nodo que se tocó, no de un panel fijo. */
+.mf-pop { position: fixed; width: min(320px, 100vw - 24px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px; z-index: 5;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--negro) 35%, transparent); font-size: 14px; transform-origin: var(--flecha, 20px) 0;
+  animation: mf-pop-in .14s var(--ease); }
+.mf-pop[hidden] { display: none; }
+.mf-pop::before { content: ""; position: absolute; top: -5px; left: var(--flecha, 20px); width: 8px; height: 8px;
+  margin-left: -4px; background: var(--surface); border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line); transform: rotate(45deg); }
+.mf-pop.arriba { transform-origin: var(--flecha, 20px) 100%; }
+.mf-pop.arriba::before { top: auto; bottom: -5px; transform: rotate(225deg); }
+.mf-pop .mf-cab { position: static; padding: 0 0 6px; }
+.mf-meta { color: var(--dim); font-size: 12.5px; margin: 0 0 6px; }
+.mf-haciendo { color: var(--fg); font-size: 13px; margin: 0 0 12px; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mf-pop-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+@keyframes mf-pop-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .mapa-cuenta { flex: 1 0 100%; font-size: 13px; }
+  .mapa-grow { display: none; }
+  .mapa-barra { gap: 4px; flex-wrap: wrap; }
+  .mapa-barra .seg { padding: 0 7px; }
+  .mapa-barra .chip { padding: 0 9px; }
+  .mapa-lupa { position: relative; width: 36px; }
+  .mapa-lupa::after { content: ""; position: absolute; inset: -4px; }
+  .seg { padding: 0 10px; font-size: 13px; }
+}
+.local-badge { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+  border-radius: 999px; border: 1px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface)); color: var(--warn);
+  font: 10px var(--mono); cursor: pointer; }
+.local-badge:disabled { opacity: .7; cursor: default; }
+.local-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.btn.pide-toque { animation: pulse 1.6s var(--ease) 4; }
+.msg-acc { display: flex; gap: 2px; margin: 2px 0 -10px 2px; opacity: 0; pointer-events: none; transition: opacity .12s var(--ease); }
+.ml-fila.jv { background: color-mix(in oklab, var(--acento) 9%, var(--vidrio)); border-color: color-mix(in oklab, var(--acento) 40%, transparent); }
+
+/* Ronda 2: la barra no tiene fondo propio (como el encabezado de las demás vistas) y va en el flujo, no encima; la cuenta es un subtítulo */
+.view.mapa .mapa-barra { position: relative; flex: none; order: -1; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: var(--e-3) var(--e-4) var(--e-2); }
+.view.mapa .mapa-barra::after { display: none; }
+.view.mapa .mapa-cuenta { font-size: var(--t-s); font-weight: 400; color: var(--texto-3); }
+.view.mapa .mapa-cuenta.vivo { color: var(--texto-3); }
+.view.mapa .mapa-cuenta.vivo::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--ok); vertical-align: 1px; }
+.view.mapa .mapa-cuenta.mal { color: var(--mal); }
+.view.mapa .mapa-lista { position: relative; inset: auto; flex: 1 1 0; min-height: 0; padding-bottom: var(--e-5); }
+@media (max-width: 700px) {
+  .view.mapa .mapa-barra .seg, .view.mapa .mapa-barra .chip, .view.mapa .mapa-lupa { min-height: 44px; }
+  .view.mapa .mapa-lupa { width: 44px; }
+  .view.mapa .mapa-barra { gap: 2px; }
+  .view.mapa .mapa-lista { padding-bottom: 96px; }
+}

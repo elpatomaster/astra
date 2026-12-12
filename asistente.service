@@ -1,0 +1,22 @@
+[Unit]
+Description=Asistente personal (Astra)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=asistente
+WorkingDirectory=/opt/asistente
+EnvironmentFile=/etc/asistente.env
+Environment=DB_PATH=/var/lib/asistente/asistente.db
+Environment=MEMORIA_PATH=/var/lib/asistente/memoria.md
+StateDirectory=asistente
+ExecStart=/usr/bin/python3 /opt/asistente/astra_servidor.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

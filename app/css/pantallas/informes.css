@@ -1,0 +1,103 @@
+/* Informes (INF-2c): la lista de los .md del laboratorio y el lector cómodo en el celular. */
+/* Cada informe es una tarjeta de vidrio (translúcida, sin blur: son muchas); PC: dos columnas, cada día con su título a todo el ancho.
+   El marco, el esqueleto y los estados vacío/error vienen de listas.css (vistas/lista.js). */
+.inf-grid { display: grid; gap: var(--e-2); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .inf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3) var(--e-4); } }
+.inf-grid > .inf-grupo, .inf-grid > .inf-estado { grid-column: 1 / -1; }
+.inf-fila { display: flex; align-items: stretch; gap: 0; min-width: 0; border-radius: var(--r-l); background: color-mix(in oklab, var(--fondo) 84%, transparent);
+  border: 1px solid var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba); transition: background var(--d-2) var(--c-salida), border-color var(--d-2) var(--c-salida); }
+.inf-fila:hover { background: color-mix(in oklab, var(--fondo) 74%, transparent); border-color: color-mix(in oklab, var(--tinta) 26%, transparent); }
+.inf-una { display: flex; flex-direction: column; gap: 2px; width: 100%; flex: 1; min-width: 0; min-height: var(--tap); padding: var(--e-3) var(--e-2) var(--e-3) var(--e-4); border: 0;
+  border-radius: var(--r-l) 0 0 var(--r-l); background: none; color: var(--texto); text-align: left; }
+.inf-fijar { flex: none; display: grid; place-items: center; min-width: var(--tap); min-height: var(--tap); background: none; border: 0; padding: 0; font-size: 18px; line-height: 1;
+  color: var(--texto-3); cursor: pointer; border-radius: 0 var(--r-l) var(--r-l) 0; }
+.inf-fijar:hover { color: var(--texto); }
+.inf-fijar.fijo { color: var(--acento-t); }
+.inf-grupo { margin-top: var(--e-3); }   /* el estilo eyebrow viene de listas.css (.lt-tj-t, .inf-grupo) */
+.inf-grupo:first-child { margin-top: 0; }
+.inf-tit { flex: 1; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.inf-linea { display: flex; align-items: baseline; gap: 8px; }
+.inf-hora { flex: none; color: var(--texto-3); font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+.inf-pri { color: var(--texto-2); font-size: 13.5px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow: hidden; max-width: 100%; }
+.inf-inv { flex: none; color: var(--texto-3); font-size: var(--t-xs); max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.inf-estado-chip { flex: none; margin: 0; }
+.inf-punto { flex: none; align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.inf-nueva .inf-tit { font-weight: 700; }
+.inf-hecha .inf-tit, .inf-hecha .inf-check { opacity: .55; }
+/* En el celu la fila lleva el título en una línea y la investigación y el estado abajo: con todo
+   en la misma línea, un título largo se parte en cuatro renglones y se come la lista. */
+@media (max-width: 499px) {
+  .inf-linea { flex-wrap: wrap; row-gap: 4px; }
+  .inf-tit { flex: 1 1 calc(100% - 16px); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inf-inv { order: 2; flex: 0 1 auto; max-width: 45%; }
+  .chip.inf-estado-chip { order: 3; }
+  .inf-hora { order: 4; }
+}
+.inf-check { margin-right: 4px; color: var(--ok, var(--accent)); }
+.inf-cuenta { margin-left: 8px; color: var(--texto-3); font-weight: 500; font-size: var(--t-xs); text-transform: none; letter-spacing: 0; }
+.inf-barra { display: flex; align-items: center; gap: var(--e-2); margin: 0; }
+.inf-busca-fila { display: none; margin: 2px 0 0; flex: 1; min-width: 0; }.inf-busca-fila.abierta { display: flex; }
+@media (min-width: 500px) { .inf-busca-fila { display: flex; } .inf-lupa { display: none; } }
+.inf-lupa, .inf-mas-opt { flex: none; }
+.inf-mas-opt { font-size: 20px; line-height: 1; color: var(--dim); display: inline-flex; align-items: center; gap: 4px; }
+.inf-mas-punto { width: 7px; height: 7px; border-radius: 50%; background: transparent; }
+.inf-mas-punto.warn { background: var(--warn); }.inf-busca { flex: 1; min-width: 0; min-height: var(--tap); padding: 0 var(--e-4); border-radius: var(--r-full); border: 1px solid var(--vidrio-linea);
+  background: color-mix(in oklab, var(--tinta) 7%, transparent); color: var(--texto); font: inherit; font-size: var(--t-m); }
+.inf-chips { display: flex; align-items: center; gap: var(--e-2); overflow-x: auto; padding: var(--e-1) 0; margin: calc(var(--e-1) * -1) 0; scrollbar-width: none; }
+.inf-carpeta, .inf-filtro { position: relative; flex: none; height: 36px; padding: 0 var(--e-4); font-size: var(--t-s); font-weight: 450; border-radius: var(--r-full);
+  background: color-mix(in oklab, var(--fondo) 52%, transparent); border: 1px solid var(--vidrio-linea); color: var(--texto-2); cursor: pointer;
+  transition: background var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida), border-color var(--d-1) var(--c-salida); }
+.inf-carpeta::after, .inf-filtro::after { content: ""; position: absolute; inset: -4px 0; }   /* 36 visibles, 44 de área táctil (como .cv-chip) */
+.inf-carpeta:hover, .inf-filtro:hover { color: var(--texto); }
+.inf-carpeta.sel, .inf-filtro.sel { background: var(--acento-suave); border-color: color-mix(in oklab, var(--acento) 50%, transparent); color: var(--texto); }
+.inf-nota { display: block; width: 100%; min-height: 64px; margin: 8px 0; padding: 8px 10px; border-radius: var(--r-m);
+  border: 1px solid var(--vidrio-linea); background: color-mix(in oklab, var(--tinta) 7%, transparent); color: var(--texto); font: inherit; resize: vertical; }
+.inf-guardar, .inf-deshacer { margin-bottom: 14px; }
+.inf-estado { margin: 16px 0; color: var(--dim); text-align: center; }
+.inf-reintentar, .inf-volver { margin: 8px 0 12px; }
+.inf-acciones { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
+.inf-titulo { margin: 0 0 2px; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+.inf-meta { margin: 0 0 16px; color: var(--faint); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.inf-texto { font-size: 15.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.inf-texto h2 { margin: 24px 0 8px; font-size: 19px; }
+.inf-texto h3 { margin: 20px 0 6px; font-size: 16.5px; }
+.inf-texto h4 { margin: 18px 0 6px; font-size: 15px; color: var(--dim); }
+.inf-texto p { margin: 0 0 12px; }
+.inf-texto ul, .inf-texto ol { margin: 0 0 12px; padding-left: 22px; }
+.inf-texto li { margin: 0 0 4px; }
+.inf-texto li.inf-n1 { list-style: circle; }
+.inf-texto li.inf-n2 { list-style: square; }
+.inf-texto blockquote { margin: 0 0 12px; padding: 2px 0 2px 12px; border-left: 2px solid var(--line); color: var(--dim); }
+.inf-texto code { padding: 1px 5px; border-radius: 6px; background: var(--raised); font: 13px var(--mono); }
+.inf-codigo { margin: 0 0 14px; padding: 10px 12px; max-height: 420px; overflow: auto; border-radius: 10px;
+  background: var(--surface); font: 12.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.inf-codigo code { padding: 0; background: none; font: inherit; }
+.inf-tabla { margin: 0 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.inf-tabla table { border-collapse: collapse; font-size: 14px; }
+.inf-tabla th, .inf-tabla td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.inf-tabla th { color: var(--dim); font-weight: 600; white-space: nowrap; }
+.inf-img { display: block; max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
+.inf-img-falla { min-height: 44px; border: 1px dashed var(--line); color: var(--faint); font-size: 12.5px; }
+
+.buscar { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; }
+.buscar[hidden] { display: none; }
+.buscar-cab { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.buscar-cab input[type="search"] { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+.bus-lista { overflow-y: auto; flex: 1; }
+.bus-it { width: 100%; text-align: left; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--fg); display: block; cursor: pointer; }
+.bus-cuando { color: var(--faint); font-size: 12px; display: block; }
+.bus-txt { display: block; overflow-wrap: anywhere; }
+.bus-vacio { padding: 16px; color: var(--faint); font-size: 14px; }
+
+/* celu: título y "Último: …" en una línea y sin el hueco de la barra de búsqueda cerrada (A8: la barra no se come la pantalla) */
+@media (max-width: 499px) {
+  .lt-informes .lt-cab-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--e-3); }
+  .lt-informes .lt-sub { margin: 0; }
+  .lt-informes .lt-cuerpo { gap: var(--e-2); }
+  .inf-barra:not(:has(.abierta)) { display: none; }
+  .inf-chips { padding: 0; margin: 0; }
+}
+
+/* estado vacío de Informes: sans 18, sin orbe (no compite con el H1 serif) */
+.lt-informes .ev[data-tipo="vacio"] .ev-orbe { display: none; }
+.lt-informes .ev[data-tipo="vacio"] .ev-titulo { font-family: var(--sans); font-size: 18px; font-weight: 560; letter-spacing: 0; line-height: 1.3; }

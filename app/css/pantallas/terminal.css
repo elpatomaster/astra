@@ -1,0 +1,34 @@
+/* Modo terminal: switch Chat | </> arriba a la izquierda; en </> se esconden las pestañas de abajo para darle lugar */
+.modo { display: flex; padding: 3px; border-radius: 999px; background: var(--surface); }
+.modo button { min-height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--faint); font-size: 13px; font-weight: 600; }
+.modo button[data-modo="code"] { font-family: var(--mono); }
+.modo button .i { width: 17px; height: 17px; display: block; }
+.modo button[aria-pressed="true"] { background: var(--raised); color: var(--fg); }
+.view.code { display: flex; flex-direction: column; overflow: hidden; }
+.view.code[hidden] { display: none; }
+.term-cab { flex: none; }
+.term-cab .dias { position: static; }
+/* Una sola fila compacta, a la izquierda: máquinas | ventanas | + ... Teclas, Caja, Cerrar (2026-11-14) */
+.term-cab .term-fila { align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.term-cab .term-grupo { flex: none; display: flex; align-items: center; gap: 4px; }
+.term-cab .term-fila .dia { min-height: 30px; padding: 0 11px; font-size: 13px; }
+.term-sep { flex: none; width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.term-fila .grow { flex: 1; min-width: 4px; }
+.term-fila .dia[aria-pressed="true"] { background: var(--raised); color: var(--fg); box-shadow: inset 0 0 0 1px var(--accent); }
+.term-caja { flex: none; display: flex; align-items: flex-end; gap: 6px; padding: 6px 8px; background: var(--bg); border-top: 1px solid var(--line); }
+.term-caja[hidden] { display: none; }
+.term-caja .field { flex: 1; min-width: 0; resize: none; max-height: 96px; font: 14px/1.35 var(--mono); }
+.term-cab .dia { display: inline-flex; align-items: center; gap: 8px; }
+.term-cab .dia .dot { width: 7px; height: 7px; }
+.term-tabs { align-items: center; }
+.term-tabs .grow { flex: 1; }
+.term-marcos { position: relative; flex: 1; min-height: 0; background: var(--bg); }
+.term-marcos iframe { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border: 0; background: var(--bg); }   /* a todo el ancho, con margen chico */
+.term-marcos iframe[hidden] { display: none; }
+.term-barra { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); scrollbar-width: none; }
+.term-barra::-webkit-scrollbar { display: none; }
+.term-barra .dia { flex: none; min-width: 44px; min-height: 40px; padding: 0 12px; }
+.term-capa { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--bg); }
+.term-capa-cab { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted, var(--fg)); }
+.term-capa-cab .grow { flex: 1; }
+.term-txt { flex: 1; min-height: 0; margin: 0; padding: 10px 12px; overflow: auto; white-space: pre; font: 12px/1.35 var(--mono); color: var(--fg); user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }

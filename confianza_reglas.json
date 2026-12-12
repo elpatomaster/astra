@@ -1,0 +1,27 @@
+{
+ "categorias": {
+  "datos_seguridad_plata_terceros": {
+   "nivel": 0,
+   "siempre_dueno": true
+  },
+  "lectura_informe": {
+   "nivel": 2,
+   "siempre_dueno": false
+  },
+  "pantalla_produccion": {
+   "nivel": 2,
+   "siempre_dueno": false
+  },
+  "server_falso": {
+   "nivel": 2,
+   "siempre_dueno": false
+  },
+  "servidor_produccion": {
+   "nivel": 0,
+   "siempre_dueno": false
+  }
+ },
+ "generado": "2026-12-12",
+ "restrictiva": "datos_seguridad_plata_terceros",
+ "version": 1
+}

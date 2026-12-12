@@ -1,0 +1,227 @@
+/* Chat */
+.log { display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 12px; }
+.tira-pista { align-self: center; margin: 4px 0 0; color: var(--faint); font-size: 13px; text-align: center; }
+.tira { display: grid; place-items: center; overflow: hidden; margin: 0 12px; color: var(--dim); font-size: 13px; }
+.tira.suelta { transition: height .2s var(--ease); }
+.fij-tit { padding: var(--e-1) var(--e-3); color: var(--texto-3); font-size: var(--t-xs); font-weight: 500; }
+.fij-it { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--tap); padding: 0 var(--e-3); border: 0; border-radius: var(--r-s); background: none; color: var(--texto); font-size: var(--t-s); text-align: left; }
+.fij-it:hover { background: var(--hover); }
+.fij-it .i { width: 14px; height: 14px; color: var(--accent); }
+.fij-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fij-hora { flex: none; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+#v-chat > #mas { display: flex; justify-content: center; padding-top: 14px; }
+#v-chat > #mas[hidden] { display: none; }
+.msg { max-width: 100%; overflow-wrap: anywhere; }
+.msg.nuevo { animation: in .4s var(--ease); }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.msg.me, .burbuja { padding: 10px 16px; border-radius: 20px; }
+.msg.me { align-self: flex-end; max-width: 84%; background: var(--raised); }
+.msg.me.enviando { opacity: .6; }
+/* Tu mensaje en el chat: igual que el de Astra (burbuja + fila de acciones afuera), pero a la derecha */
+.msg.me.fuera { background: none; padding: 0; border-radius: 0; display: flex; flex-direction: column; align-items: flex-end; }
+.msg.me.fuera > .burbuja { background: var(--raised); border: 0; padding: 10px 16px; }
+.msg.me.fuera > .msg-acc { margin-right: 2px; }
+.msg.me.fuera.enviando { opacity: .6; }
+.msg.me.fuera.fijado { box-shadow: none; }
+.msg.me.fuera.fijado > .burbuja { box-shadow: 0 0 0 1px var(--accent); }
+.msg.me.fuera.flash { animation: none; }
+.msg.me.fuera.flash > .burbuja { animation: flash 1.8s var(--ease); }
+.msg.me.fuera.fallo { border: 0; }
+.msg.me.fuera.fallo > .burbuja { border: 1px solid var(--bad); }
+.msg.me.fuera + .msg.me.fuera { margin-top: 0; border-radius: 0; }
+.msg.bot { align-self: flex-start; max-width: min(90%, 38rem); display: flex; flex-direction: column; align-items: flex-start; }
+.burbuja { max-width: 100%; background: var(--surface); border: 1px solid var(--line); padding: 9px 15px; color: var(--fg); }
+/* burbujas seguidas se agrupan; la fila de acciones de Astra (afuera, abajo) corta el grupo */
+.msg.me:not(.fuera) + .msg.me, .msg.bot:not(:has(> .msg-acc)) + .msg.bot { margin-top: -10px; }
+.msg.me:has(+ .msg.me) { border-bottom-right-radius: 6px; }
+.msg.me + .msg.me { border-top-right-radius: 6px; }
+.msg.bot:not(:has(> .msg-acc)):has(+ .msg.bot) > .burbuja { border-bottom-left-radius: 6px; }
+.msg.bot:not(:has(> .msg-acc)) + .msg.bot > .burbuja { border-top-left-radius: 6px; }
+.msg > :first-child, .burbuja > :first-child { margin-top: 0; }
+.msg.day { align-self: center; color: var(--faint); font-size: 13px; }
+.msg.me.flash, .msg.bot.flash > .burbuja { animation: flash 1.8s var(--ease); }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.msg p { margin: 0 0 8px; white-space: pre-line; }
+.msg > p:last-of-type, .burbuja > p:last-of-type { margin-bottom: 0; }
+.msg a { color: var(--accent); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.msg a:hover { text-decoration-color: currentColor; }
+.hora { display: block; margin-top: 5px; color: var(--dim); font-size: 11.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+.msg.me .hora { text-align: right; }
+.msg .btn.ghost, .msg .btn.danger { background: var(--raised); }
+.msg .btn.ghost:hover { background: var(--raised-hover); color: var(--fg); }
+.msg.me.fijado, .msg.bot.fijado > .burbuja { box-shadow: 0 0 0 1px var(--accent); }
+.msg .pin { display: flex; margin-bottom: 5px; color: var(--accent); }
+.msg .pin .i { width: 14px; height: 14px; }
+.fallo { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--bad); font-size: 13px; }
+.fallo button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.result { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ok); font-weight: 500; }
+.result.pendiente { color: var(--dim); }
+.result.error { color: var(--bad); }
+.vivo { display: inline-flex; align-items: center; gap: 0; padding: 2px 0; }
+.vivo-txt { margin-left: 10px; font-size: 13px; background: linear-gradient(90deg, var(--dim) 30%, var(--fg) 50%, var(--dim) 70%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 3.2s linear infinite; }
+/* Escena: las bolitas del propio orbe (orbe.js, JVOrbe.destino) salen de su órbita, cruzan y entran al símbolo de lo que Astra hace (app/escena.js; símbolos propios con la paleta del orbe) */
+#jv-esc-defs { position: absolute; width: 0; height: 0; }
+.vivo-via { display: inline-block; width: 0; height: 20px; transition: width .5s var(--ease); }
+.vivo-dest { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 0; height: 34px; transition: width .5s var(--ease); }
+.vivo-dest .esc { position: absolute; left: 0; top: 0; }
+.vivo:not([data-fase="pensando"]) .vivo-via { width: 28px; }
+.vivo:not([data-fase="pensando"]) .vivo-dest { width: 40px; }
+.esc.entra { animation: v-entra .5s var(--ease) both; } .esc.sale { animation: v-sale .35s ease-in both; }
+@keyframes v-entra { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes v-sale { to { opacity: 0; transform: scale(.6); } }
+.vivo-txt.txt-in { animation: brillo 3.2s linear infinite, v-txt .4s ease-out; } @keyframes v-txt { from { opacity: 0; transform: translateX(-4px); } }
+.g0 { stop-color: var(--o-claro); } .g1 { stop-color: var(--o-base); } .g2 { stop-color: var(--o-oscuro); } .g3 { stop-color: var(--o-medio); }
+.esc { overflow: visible; transform-box: view-box; }
+.esc * { transform-box: view-box; }
+.es-c { fill: url(#jvG); } .es-l { fill: url(#jvL); } .es-f { fill: var(--o-oscuro); }
+.es-t { fill: none; stroke: var(--o-claro); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; } .es-tt { opacity: .45; }
+.es-o { fill: none; stroke: var(--o-medio); stroke-width: .8; stroke-dasharray: 1.5 2; }
+.es-b { fill: url(#jvB); }   /* la misma bolita del orbe: degradé claro -> base -> medio */
+.cae circle { animation: v-cae 1.8s ease-in infinite; } .cae circle:nth-child(2) { animation-delay: .6s; } .cae circle:nth-child(3) { animation-delay: 1.2s; }
+@keyframes v-cae { from { transform: none; opacity: 1; } to { transform: translateY(11px); opacity: 0; } }
+.brillo { animation: v-brilla .6s ease-in-out infinite alternate; } @keyframes v-brilla { from { opacity: .3; } to { opacity: 1; } }
+.orb { animation: v-orb 2.4s linear infinite; } .orb:nth-of-type(2) { animation-delay: -.8s; } .orb:nth-of-type(3) { animation-delay: -1.6s; }
+@keyframes v-orb { 0% { transform: translate(13.3px, -4.3px); } 12.5% { transform: translate(10.5px, .3px); } 25% { transform: translate(1.5px, 4.8px); } 37.5% { transform: translate(-8.3px, 6.4px); } 50% { transform: translate(-13.3px, 4.3px); opacity: 1; } 62.5% { transform: translate(-10.5px, -.3px); opacity: .3; } 75% { transform: translate(-1.5px, -4.8px); opacity: .3; } 87.5% { transform: translate(8.3px, -6.4px); opacity: .3; } 100% { transform: translate(13.3px, -4.3px); opacity: 1; } }
+.tec { animation: v-tec 1.2s ease-in-out infinite alternate; } .tec:nth-of-type(2) { animation-delay: .2s; } .tec:nth-of-type(3) { animation-delay: .4s; }
+@keyframes v-tec { from { opacity: .35; } to { opacity: 1; } }
+.cur { animation: v-tit 1s steps(2) infinite; } @keyframes v-tit { 50% { opacity: 0; } }
+.esp { transform-origin: 16px 16px; animation: v-gira 2s linear infinite; } .baja { animation: v-baja 2s ease-in infinite; }
+@keyframes v-gira { to { transform: rotate(540deg); } } @keyframes v-baja { from { transform: none; opacity: 1; } to { transform: translateY(11px); opacity: 0; } }
+.gh { transform-origin: 18px 16px; animation: v-gira 3s linear infinite; }
+.hijo { transform-origin: 18px 16px; animation: v-late 1.5s ease-in-out infinite; } @keyframes v-late { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .esc * { animation: none !important; } }
+
+.clip { display: flex; gap: 14px; margin-top: 12px; align-items: flex-start; }
+.thumb { position: relative; width: 88px; aspect-ratio: 9 / 16; flex: none; padding: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 80% at 30% 0%, var(--sup-3) 0%, var(--sup-2) 55%, var(--sup-1) 100%); transition: transform .25s var(--ease), border-color .2s; }
+.thumb:hover { border-color: var(--faint); transform: scale(1.02); }
+.thumb:active { transform: scale(.98); }
+.thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: color-mix(in srgb, var(--blanco) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blanco) 20%, transparent); transition: background .2s; }
+.thumb:hover::after { background: color-mix(in srgb, var(--blanco) 22%, transparent); }
+.thumb::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; margin: -7px 0 0 -4px; border-left: 12px solid var(--fg); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.thumb i { position: absolute; z-index: 1; right: 6px; bottom: 6px; padding: 3px 6px; border-radius: 6px; background: color-mix(in srgb, var(--negro) 55%, transparent); font: 500 11px/1 var(--mono); font-style: normal; color: var(--blanco); }
+.clip dl { margin: 0; display: grid; align-content: start; gap: 4px; font-size: 14px; min-width: 0; padding-top: 2px; }
+.clip dt { font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.clip dd { margin: 0; color: var(--dim); font-size: 13px; }
+.foto { display: block; margin-top: 10px; }
+.foto img { display: block; max-width: 100%; max-height: 360px; border-radius: 14px; border: 1px solid var(--line); background: var(--raised); }
+.foto figcaption { margin-top: 6px; color: var(--dim); font-size: 13px; }
+.archivo { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 16px 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); color: var(--fg); text-decoration: none; }
+.archivo small { display: block; color: var(--dim); }
+
+.oferta { margin: 12px 20px 0; padding: 14px 16px; border-radius: 16px; background: var(--surface); }
+.oferta p { margin: 0 0 10px; font-weight: 500; }
+.oferta-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pill { position: absolute; z-index: 10; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: var(--raised); color: var(--fg); font-size: 14px; font-weight: 500; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--negro) 60%, transparent); }
+.pill .i { width: 18px; height: 18px; }
+
+.composer { display: flex; align-items: flex-end; gap: 4px; margin: 4px 12px 10px; padding: 4px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); transition: border-color .2s; }
+.composer textarea { flex: 1; min-width: 0; min-height: 40px; max-height: 120px; padding: 9px 4px; border: 0; background: none; resize: none; outline: none; line-height: 1.45; }
+.composer textarea::placeholder { color: var(--faint); }
+.composer:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.send { width: 36px; height: 36px; margin: 2px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; transition: opacity .2s, transform .2s var(--ease); }
+.send:active { transform: scale(.94); }
+.send[disabled] { opacity: .35; pointer-events: none; }
+.composer .icon-btn { width: 40px; height: 40px; color: var(--dim); }
+.composer .icon-btn:hover { background: var(--raised); }
+
+/* ---------- Cabecera: UNA franja de 52 px (pestañas a la izquierda; día, fijados, encargos y buscar a la derecha).
+   La lista de días, los fijados y las tarjetas de encargos caen debajo como paneles. #v-chat gana a cascara-pulido/vidrio. ---------- */
+#v-chat .hilos { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--e-2); height: 52px; padding-inline: var(--e-3); border-bottom: 1px solid var(--vidrio-linea); }
+@media (min-width: 820px) { #v-chat .hilos { padding-inline: max(var(--e-3), calc((100% - 784px) / 2)); } }
+.hilos-tabs { display: flex; flex: 1 1 auto; min-width: 0; gap: var(--e-1); }
+.hilo { position: relative; flex: 0 1 auto; min-width: 0; min-height: var(--tap); padding: 0 var(--e-3); border: 0; border-radius: var(--r-full); background: none; color: var(--texto-3); font-size: var(--t-s); font-weight: 520; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background var(--d-2) var(--c-salida), color var(--d-2) var(--c-salida); }
+.hilo:hover { color: var(--texto); }
+.hilo[aria-selected="true"] { color: var(--texto); background: var(--acento-suave); }
+.hilo .dotnew { top: 10px; right: 8px; }
+.hilos-ctl { position: relative; display: flex; align-items: center; flex: none; gap: var(--e-1); }
+.hilos-btn { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 var(--e-3); border: 0; border-radius: var(--r-full); background: var(--hover); color: var(--texto-2); font-size: var(--t-s); font-weight: 520; white-space: nowrap; }
+.hilos-btn:hover, .hilos-btn[aria-expanded="true"] { color: var(--texto); background: var(--presion); }
+.hilos-btn .i { width: 16px; height: 16px; color: var(--acento-t); }
+.hilos-btn[hidden] { display: none; }
+.hilos-caret { width: 6px; height: 6px; margin: -3px 0 0 2px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform var(--d-2) var(--c-salida); }
+.hilos-btn[aria-expanded="true"] .hilos-caret { transform: rotate(225deg) translate(-1px, -1px); }
+.hilo-buscar { flex: none; width: var(--tap); height: var(--tap); }
+@media (max-width: 819px) {   /* celu: las pestañas no se cortan ("Día a d…") al lado de Hoy, sistema, encargos y buscar */
+  #v-chat .hilos { gap: 2px; padding-inline: var(--e-2); }
+  .hilo, .hilos-btn { padding: 0 var(--e-2); }
+}
+#v-chat .dias, #v-chat .fijados { position: absolute; top: calc(100% + 4px); right: 0; z-index: 6; display: flex; flex-direction: column; gap: 2px; width: min(240px, calc(100vw - 24px)); height: auto; max-height: min(60vh, 360px); overflow-y: auto; padding: var(--e-2); border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); background: var(--sup-1); box-shadow: var(--sombra-2); -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; }
+#v-chat .dias[hidden], #v-chat .fijados[hidden] { display: none; }
+#v-chat .fijados { width: min(320px, calc(100vw - 24px)); }
+.dia { flex: none; min-height: var(--tap); padding: 0 var(--e-3); border: 0; border-radius: var(--r-s); background: none; color: var(--texto-2); font-size: var(--t-s); font-weight: 500; text-align: left; }
+.dia:hover { background: var(--hover); color: var(--texto); }
+.dia[aria-current] { background: var(--acento-suave); color: var(--texto); }
+#v-chat.con-fijados .dias { top: calc(100% + 4px); }
+/* Encargos (encargos.js los crea; chat.js los muda a la franja): plegados son un botón chico; abiertos, un panel con las tarjetas */
+#v-chat .hilos-ctl > .encs { position: static; top: auto; display: flex; flex-direction: column; gap: var(--e-1); padding: 0; max-height: none; overflow: visible; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#v-chat .hilos-ctl > .encs[hidden] { display: none; }
+#v-chat .encs-cab { justify-content: flex-start; gap: 6px; min-height: var(--tap); padding: 0 var(--e-3); border-radius: var(--r-full); background: var(--hover); color: var(--texto-2); font-size: var(--t-xs); white-space: nowrap; }
+#v-chat .encs-cab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); flex: none; }
+#v-chat .encs-cab.espera { color: var(--aviso); }
+#v-chat .encs-cab.espera::before { background: currentColor; animation: latir-aviso 1.8s var(--c-ida-vuelta) infinite alternate; }
+#v-chat .encs-cab .encs-n { color: inherit; }
+#v-chat .encs-c { display: none; }
+@keyframes latir-aviso { from { opacity: .45; } to { opacity: 1; } }
+#v-chat .hilos-ctl > .encs:has(.enc) { position: absolute; top: 0; right: 0; z-index: 7; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 460px); overflow-y: auto; padding: var(--e-1); border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); background: var(--sup-1); box-shadow: var(--sombra-2); }
+#v-chat .hilos-ctl > .encs:has(.enc) .encs-cab { background: none; width: 100%; justify-content: space-between; }
+@media (max-width: 819px) {
+  #v-chat .hilos-ctl > .encs:not(:has(.enc)) .encs-cab { width: var(--tap); padding: 0; justify-content: center; }
+  #v-chat .hilos-ctl > .encs:not(:has(.enc)) .encs-cab > .encs-tit, #v-chat .hilos-ctl > .encs:not(:has(.enc)) .encs-cab > .encs-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* el texto queda para el lector de pantalla */
+  #v-chat .hilos-ctl > .encs:not(:has(.enc)) .encs-cab > .encs-c { display: inline; font-size: var(--t-s); font-weight: 700; color: inherit; }
+  #v-chat .hilos-ctl > .encs:not(:has(.enc)) .encs-cab::before { display: none; }
+  .hilos-btn { padding: 0 var(--e-2); }
+}
+@media (prefers-reduced-motion: reduce) { #v-chat .encs-cab.espera::before { animation: none; } .hilos-caret, .hilo { transition: none; } }
+
+/* ---------- Burbujas (muestrario): la tuya con el acento suave; la de Astra, vidrio. #log gana a cascara-vidrio. ---------- */
+#log .msg.me > .burbuja, #log .msg.bot > .burbuja { padding: var(--e-3) var(--e-4); font-size: var(--t-m); line-height: 1.5; color: var(--texto); box-shadow: inset 0 1px 0 var(--vidrio-arriba); }
+#log .msg.me > .burbuja { border-radius: var(--r-l) var(--r-l) var(--r-s) var(--r-l); background: var(--acento-suave); border: 1px solid color-mix(in oklab, var(--acento) 26%, transparent); }
+#log .msg.bot > .burbuja { border-radius: var(--r-s) var(--r-l) var(--r-l) var(--r-l); background: var(--vidrio); border: 1px solid var(--vidrio-linea); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+#log .msg.me.fijado > .burbuja, #log .msg.bot.fijado > .burbuja { box-shadow: 0 0 0 1px var(--acento); }
+.chat-carga { display: flex; flex-direction: column; gap: var(--e-4); }
+/* Markdown de Astra (md.js → JVMd.dom) */
+.md > :first-child { margin-top: 0; } .md > :last-child, .md-flujo > :last-child { margin-bottom: 0; }
+.msg .md p { margin: 0 0 var(--e-2); }
+.md-t { margin: var(--e-3) 0 var(--e-1); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+h3.md-t { font-size: var(--t-l); } h4.md-t { font-size: var(--t-m); } h5.md-t { font-size: var(--t-s); color: var(--texto-2); }
+.md-l { margin: 0 0 var(--e-2); padding-left: 1.3em; }
+.md-l li { margin: 2px 0; padding-left: 2px; } .md-l li.md-n1 { margin-left: 1.2em; } .md-l li.md-n2 { margin-left: 2.4em; }
+.md-cod { padding: 1px 6px; border-radius: 6px; background: color-mix(in oklab, var(--tinta) 10%, transparent); font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+.md-cita { margin: 0 0 var(--e-2); padding-left: var(--e-3); border-left: 2px solid var(--acento); color: var(--texto-2); }
+.md-hr { margin: var(--e-3) 0; border: 0; border-top: 1px solid var(--vidrio-linea); }
+.md-tabla-w { margin: 0 0 var(--e-2); overflow-x: auto; }
+.md-tabla { border-collapse: collapse; font-size: var(--t-s); }
+.md-tabla th, .md-tabla td { padding: 6px 10px; border-bottom: 1px solid var(--vidrio-linea); text-align: left; }
+.md-tabla th { font-weight: 600; }
+.md-pre { margin: 0 0 var(--e-2); padding: var(--e-3); overflow-x: auto; border-radius: var(--r-m); background: var(--codigo-fondo); font-family: var(--mono); font-size: var(--t-s); }
+.md .cb { margin: var(--e-2) 0; }
+.palabra { display: inline; }
+.vivo { position: relative; }
+.vivo-sale { position: absolute; top: 2px; pointer-events: none; }
+
+/* Ritmo vertical (muestrario): burbujas más juntas, agrupadas por autor. La fila de acciones ocupa poco lugar y sus botones salen sobre el hueco. */
+.log .msg > .msg-acc { margin: 0 0 -12px 2px; }
+.log .msg > .msg-acc .acc-btn { width: 32px; height: 32px; }
+@media (pointer: coarse) { .log .msg > .msg-acc { margin-bottom: -16px; } .log .msg > .msg-acc .acc-btn { width: 38px; height: 38px; } }
+
+/* ---------- Ronda 2: más hilo en el celu, borde superior con máscara, táctil ---------- */
+/* Borde superior del hilo: los mensajes se desvanecen 20 px contra la franja en vez de cortarse secos. Con un panel abierto (días, fijados, encargos) la máscara se saca para no velar sus bordes. */
+#v-chat { --franja: 52px; -webkit-mask-image: linear-gradient(to bottom, var(--negro) 0, var(--negro) var(--franja), transparent var(--franja), var(--negro) calc(var(--franja) + 20px)); mask-image: linear-gradient(to bottom, var(--negro) 0, var(--negro) var(--franja), transparent var(--franja), var(--negro) calc(var(--franja) + 20px)); }
+#v-chat:has(.hilos-ctl [aria-expanded="true"]), #v-chat:has(.encs .enc) { -webkit-mask-image: none; mask-image: none; }
+.hilos-sis-p { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--aviso); background: none; color: var(--aviso); font-size: 13px; font-weight: 700; line-height: 1; }   /* anillo: no se confunde con el punto lleno de encargos */
+.hilos-btn.hilos-sis { padding: 0; width: var(--tap); justify-content: center; background: none; }
+.hilos-btn.hilos-sis[hidden] { display: none; }
+@media (min-width: 820px) { .hilos-btn.hilos-sis { display: none; } }   /* en la PC sigue la franja de siempre sobre el composer */
+@media (max-width: 819px) {
+  #app #av-sistema { display: none; }
+  /* sugeridos: solo con el texto enfocado (el hilo manda); tocarlos no suelta el foco */
+  #app #sugeridos { display: none; }
+  #app:has(#msg:focus) #sugeridos:not([hidden]) { display: flex; }
+  .hilo { padding: 0 var(--e-2); }
+}
+/* Íconos copiar / responder / escuchar: el área táctil mide 44 y el glifo sigue chico */
+@media (pointer: coarse) { .log .msg > .msg-acc { margin-bottom: -22px; } .log .msg > .msg-acc .acc-btn { width: 44px; height: 44px; } }
+/* la máscara hace de #v-chat la raíz del desenfoque: sin él, la franja es casi opaca para que no se transparente el hilo */
+#v-chat .hilos { background: color-mix(in oklab, var(--fondo) 97%, transparent); }

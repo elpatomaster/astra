@@ -1,0 +1,17 @@
+/* ---------- Barra de arriba y contadores (el riel y la barra de abajo: cascara-riel.css) ---------- */
+.app { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top, 0px) 20px 0; min-height: calc(52px + env(safe-area-inset-top, 0px)); border-bottom: 1px solid var(--line); }
+.bar h1 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: none; color: var(--fg); }
+.icon-btn:hover { background: var(--surface); }
+.status .dot { display: block; width: 8px; height: 8px; animation: none; }
+.dotnew { position: absolute; top: 1px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.badge { position: absolute; top: -2px; right: 6px; min-width: 16px; padding: 0 4px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 600 11px/16px var(--sans); text-align: center; }
+.lado-ses { flex: 1; overflow-y: auto; min-height: 0; padding: 4px 8px 12px; }
+.lado-ses .cd-sec { padding: 14px 8px 6px; margin: 0; }
+@media (min-width: 820px) { .app.lado-mini #lado-ses { display: none; } }
+
+/* ---------- Contenido ---------- */
+.views { position: relative; flex: 1; min-height: 0; }
+.view { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pad { padding: 8px 20px 32px; }

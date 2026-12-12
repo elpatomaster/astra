@@ -1,0 +1,110 @@
+/* Armado (app/fichas.js): pedidos, ficha en el banco y piezas. Solo variables de app.css. */
+.arm-cuerpo { display: flex; flex-direction: column; gap: 12px; padding: 12px 0 32px; }
+.arm-grow { flex: 1; min-width: 0; }
+.arm-tabs { display: flex; gap: 6px; padding-top: 12px; }
+.arm-tab { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--dim); }
+.arm-tab[aria-pressed="true"] { background: var(--raised); color: var(--fg); border-color: var(--accent); }
+.arm-grupo { display: flex; flex-direction: column; gap: 10px; }
+.arm-grupo h2, .arm-detalle h2 { margin: 14px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); }
+.arm-pedido, .arm-ficha, .arm-pieza { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.arm-pedido-cab { display: flex; align-items: flex-start; gap: 10px; }
+.arm-titulo { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.arm-sub { color: var(--dim); font-size: 14px; overflow-wrap: anywhere; }
+.arm-chip { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--dim); white-space: nowrap; align-self: flex-start; }
+.arm-armando .arm-chip { color: var(--accent); border-color: var(--accent); }
+.arm-listo .arm-chip { color: var(--ok); border-color: var(--ok); }
+.arm-chip.arm-borrador { color: var(--warn); border-color: var(--warn); }
+.arm-falta, .arm-faltaron, .arm-resumen-falta { color: var(--warn); font-size: 14px; }
+.arm-resumen-falta { padding: 10px 12px; border: 1px solid var(--warn); border-radius: 10px; }
+.arm-aviso { padding: 10px 12px; border: 1px solid var(--warn); border-radius: 10px; color: var(--warn); font-weight: 600; }
+.arm-abrir { min-height: 48px; min-width: 140px; align-self: flex-start; }
+.arm-vacio { color: var(--dim); }
+.arm-error { padding: 24px 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.arm-volver { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
+.arm-h1 { margin: 4px 0 0; font-size: 24px; line-height: 1.25; overflow-wrap: anywhere; }
+.arm-estado { margin: 0; color: var(--dim); font-size: 16px; }
+.arm-fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.arm-grande { min-height: 52px; font-size: 17px; padding: 0 20px; }
+.arm-conf { padding: 14px; border: 1px solid var(--accent); border-radius: 12px; background: var(--raised); display: flex; flex-direction: column; gap: 10px; }
+.arm-conf-t { margin: 0; font-size: 16px; }
+.arm-mat, .arm-paso { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.4; cursor: pointer; }
+.arm-mat input, .arm-paso input { flex: none; width: 28px; height: 28px; margin: 2px 0 0; accent-color: var(--accent); }
+.arm-detalle > div.arm-mat, .arm-detalle > div.arm-paso { cursor: default; }
+.arm-cant { font-weight: 600; margin-right: 4px; }
+.arm-ubic { display: block; color: var(--accent); font-size: 16px; font-family: var(--mono); }
+.arm-paso-n { display: inline-block; min-width: 26px; color: var(--faint); font-family: var(--mono); }
+.arm-paso-txt { font-size: 18px; overflow-wrap: anywhere; }
+.arm-img { display: block; max-width: 100%; margin-top: 8px; border-radius: 8px; }
+.arm-txt { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.arm-prueba { padding: 12px 14px; border: 1px solid var(--ok); border-radius: 12px; }
+.arm-prueba h2 { margin-top: 0; }
+#arm-buscar { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.arm-lista { display: flex; flex-direction: column; gap: 10px; }
+.arm-pieza { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.arm-pieza.arm-sin { border-color: var(--warn); }
+.arm-stock { display: flex; align-items: center; gap: 8px; }
+.arm-stock .btn { min-width: 44px; min-height: 44px; font-size: 20px; padding: 0; }
+.arm-n { min-width: 32px; text-align: center; font-size: 18px; font-weight: 600; font-family: var(--mono); }
+.arm-link { color: var(--accent); font-size: 14px; }
+.arm-form { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.arm-campo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--dim); }
+.arm-campo input, .arm-campo select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 16px; }
+
+/* ===== Fase 3E: lenguaje del muestrario (vidrio, serif, chips de estado, estados de vista) ===== */
+.arm-cuerpo { gap: var(--e-4); padding: var(--e-3) 0 var(--e-6); }
+.arm-pedido, .arm-ficha, .arm-pieza, .arm-form, .arm-conf, .arm-prueba, .arm-esq .esq-tj {
+  background: var(--vidrio); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1); border-radius: var(--r-l); }
+@supports not (backdrop-filter: blur(1px)) { .arm-pedido, .arm-ficha, .arm-pieza, .arm-form, .arm-conf, .arm-prueba { background: var(--vidrio-sol); } }
+.arm-pedido, .arm-ficha, .arm-pieza, .arm-form { padding: var(--e-4); }
+.arm-conf { border-color: color-mix(in oklab, var(--acento) 45%, var(--vidrio-linea)); }
+.arm-prueba { border-color: color-mix(in oklab, var(--ok) 45%, var(--vidrio-linea)); }
+.arm-pieza.arm-sin { border-color: color-mix(in oklab, var(--aviso) 55%, var(--vidrio-linea)); }
+.arm-tabs { gap: var(--e-2); padding-top: var(--e-3); }
+.arm-tab { border-radius: var(--r-full); border: 1px solid var(--vidrio-linea); background: color-mix(in oklab, var(--fondo) 52%, transparent); color: var(--texto-2); font-size: var(--t-m); transition: background var(--d-1) var(--c-salida), border-color var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida); }
+.arm-tab[aria-pressed="true"] { background: var(--acento-suave); border-color: color-mix(in oklab, var(--acento) 50%, transparent); color: var(--texto); }
+.arm-tab:focus-visible, .arm-abrir:focus-visible, .arm-mat input:focus-visible, .arm-paso input:focus-visible, #arm-buscar:focus-visible, .arm-campo input:focus-visible, .arm-campo select:focus-visible { outline: 2px solid var(--foco-anillo); outline-offset: 2px; }
+.arm-grupo h2, .arm-detalle h2 { font-size: var(--t-micro); font-weight: 500; letter-spacing: .08em; color: var(--texto-3); }
+.arm-titulo { font-size: var(--t-l); font-weight: 560; letter-spacing: -.01em; }
+.arm-sub, .arm-estado { color: var(--texto-3); }
+.arm-h1 { font-family: var(--serif); font-size: var(--t-2xl); font-weight: 400; line-height: 1.08; letter-spacing: var(--tracking-voz); }
+.arm-chip { padding: 3px 10px; border: 0; background: color-mix(in oklab, var(--tinta) 9%, transparent); color: var(--texto-2); font-size: var(--t-xs); font-weight: 500; }
+.arm-armando .arm-chip { background: var(--acento-suave); color: var(--acento-t); }
+.arm-listo .arm-chip { background: var(--mas-ok); color: var(--ok); }
+.arm-chip.arm-borrador { background: var(--mas-aviso); color: var(--aviso); }
+.arm-falta, .arm-faltaron, .arm-resumen-falta { color: var(--aviso); }
+.arm-resumen-falta, .arm-aviso { border-color: color-mix(in oklab, var(--aviso) 45%, transparent); background: var(--mas-aviso); border-radius: var(--r-m); }
+.arm-mat, .arm-paso { border-bottom-color: var(--vidrio-linea); }
+.arm-ubic, .arm-link { color: var(--acento-t); }
+.arm-abrir, .arm-volver, .arm-fila .btn, .arm-cuerpo > .btn { border-radius: var(--r-full); }
+.arm-abrir, .arm-volver { min-height: var(--tap); }
+.arm-stock .btn { border-radius: var(--r-full); }
+#arm-buscar, .arm-campo input, .arm-campo select { border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); background: color-mix(in oklab, var(--fondo) 55%, transparent); color: var(--texto); }
+#arm-buscar { min-height: var(--tap); }
+/* PC: pedidos, piezas y fichas en dos columnas (el detalle de un pedido queda a ancho de lectura) */
+@media (min-width: 820px) {
+  .arm-grupo, .arm-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); align-items: start; }
+  .arm-grupo > h2, .arm-grupo > .btn { grid-column: 1 / -1; }
+  .arm-detalle { max-width: 760px; margin-inline: auto; }
+  .arm-form { max-width: 560px; }
+}
+/* carga / vacío / error */
+.arm-esq { gap: var(--e-3); }
+.arm-esq .esq-tj { min-height: 132px; padding: var(--e-4); margin: 0; }
+.arm-estado-vista { display: grid; place-items: center; min-height: 36vh; }
+.arm-estado-vista .ev { margin-inline: auto; }
+.arm-cuerpo > .btn:not(.arm-grande), .arm-grupo > .btn, .arm-form .btn { min-height: var(--tap); border-radius: var(--r-full); padding-inline: var(--e-5); background: color-mix(in oklab, var(--tinta) 7%, transparent); border: 1px solid var(--vidrio-linea); color: var(--texto); }
+.arm-cuerpo > .btn:not(.arm-grande):hover, .arm-grupo > .btn:hover { background: color-mix(in oklab, var(--tinta) 12%, transparent); }
+.arm-form .btn.primary { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+.arm-grande { border-radius: var(--r-full); }
+
+/* ===== Fase 3E ronda 2: marco común (lista.js), pestañas como segmentado compacto, "Abrir" secundario ===== */
+.lt-armado .arm-cuerpo { padding: 0; }
+.arm-tabs { display: inline-flex; align-self: flex-start; gap: 0; width: fit-content; max-width: 100%; padding: 2px; border-radius: var(--r-full); background: color-mix(in oklab, var(--tinta) 7%, transparent); border: 1px solid var(--vidrio-linea); }
+.arm-tab { flex: none; min-width: var(--tap); padding: 0 var(--e-4); border: 0; background: none; font-size: var(--t-s); font-weight: 500; }
+.arm-tab[aria-pressed="true"] { background: var(--acento-suave); border: 0; }
+.arm-abrir { background: color-mix(in oklab, var(--tinta) 7%, transparent); border: 1px solid var(--vidrio-linea); color: var(--texto); min-height: var(--tap); min-width: 140px; }
+.arm-abrir:hover { background: color-mix(in oklab, var(--tinta) 12%, transparent); }
+.arm-pedido .arm-titulo { font-size: var(--t-l); }
+@media (min-width: 900px) { .arm-detalle { margin-inline: 0; } }
+.lt-armado .lt-acc .btn { min-height: var(--tap); border-radius: var(--r-full); padding-inline: var(--e-5); }

@@ -1,0 +1,22 @@
+/* ---------- Entrada ---------- */
+.lock { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 28px; text-align: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); animation: pulse 2.8s var(--ease) infinite; }
+.dot.idle { background: var(--faint); animation: none; }
+@keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+/* Entrada: la escena llena todo y el orbe grande es su astro (foco de la escena). Saludo serif por hora; el formulario y la huella son los de siempre. */
+.lock { justify-content: safe center; overflow-y: auto; background: radial-gradient(ellipse 380px 340px at 50% 66%, color-mix(in oklab, var(--fondo) 80%, transparent) 38%, transparent); }
+.lock-orbe { margin: 0 0 var(--e-5); }
+.lock-saludo { margin: 0; font-family: var(--serif); font-size: var(--t-titulo); font-weight: 400; line-height: 1.04; letter-spacing: var(--tracking-voz); color: var(--texto); }
+.lock-previo > * { opacity: 0; }
+.tagline { margin: var(--e-1) 0 var(--e-6); color: var(--texto-2); font-size: var(--t-m); }
+.lock .bio, .lock .pw, .lock .reintento { width: 100%; max-width: 320px; }
+.lock .reintento { margin-top: 4px; }
+.lock-msg { min-height: 1.5em; max-width: 320px; margin: 16px 0 0; color: var(--bad); font-size: 14px; }
+.lock-msg.info { color: var(--dim); }
+.lock .alt { margin-top: 10px; min-height: 44px; display: inline-flex; align-items: center; background: none; border: 0; color: var(--dim); font-size: 14px; padding: 0 12px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.lock .alt:hover { color: var(--fg); }
+.pw { display: grid; gap: 12px; justify-items: center; }
+.field { width: 100%; min-height: 48px; padding: 0 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-family: var(--mono); font-size: 14px; }
+.field::placeholder { color: var(--faint); font-family: var(--sans); }
+.field:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }

@@ -1,0 +1,311 @@
+{
+ "GET /api/ajustes/ceo": [
+  "vision"
+ ],
+ "GET /api/archivo/*": [
+  "vision"
+ ],
+ "GET /api/auto": [
+  "vision"
+ ],
+ "GET /api/aviso/voz": [
+  "agente",
+  "vision"
+ ],
+ "GET /api/avisos": [
+  "vision"
+ ],
+ "GET /api/code/agentes": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/carpetas": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/comandos": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/eventos": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/fs_bajar": [
+  "code"
+ ],
+ "GET /api/code/fs_lista": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/informe": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/informes": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/modelos_oc": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/mostrado": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/proy_lista": [
+  "code",
+  "vision"
+ ],
+ "GET /api/code/sesiones": [
+  "code",
+  "vision"
+ ],
+ "GET /api/comandos": [
+  "vision"
+ ],
+ "GET /api/dias": [
+  "vision"
+ ],
+ "GET /api/dictado": [
+  "vision"
+ ],
+ "GET /api/dispositivos": [
+  "code",
+  "vision"
+ ],
+ "GET /api/encargos": [
+  "vision"
+ ],
+ "GET /api/estado": [
+  "vision"
+ ],
+ "GET /api/estudio": [
+  "vision"
+ ],
+ "GET /api/estudio/archivo": [
+  "vision"
+ ],
+ "GET /api/estudio/proyectos": [
+  "vision"
+ ],
+ "GET /api/estudio/trabajos": [
+  "vision"
+ ],
+ "GET /api/eventos": [
+  "agente",
+  "vision"
+ ],
+ "GET /api/informe": [
+  "vision"
+ ],
+ "GET /api/informe/asset": [
+  "vision"
+ ],
+ "GET /api/informe/hoy": [
+  "vision"
+ ],
+ "GET /api/informes": [
+  "vision"
+ ],
+ "GET /api/laboratorio/activo": [
+  "vision"
+ ],
+ "GET /api/memoria": [],
+ "GET /api/mensajes": [
+  "agente",
+  "vision"
+ ],
+ "GET /api/mensajes/buscar": [
+  "vision"
+ ],
+ "GET /api/mensajes/fijados": [
+  "vision"
+ ],
+ "GET /api/panel": [
+  "vision"
+ ],
+ "GET /api/push/clave": [
+  "code",
+  "vision"
+ ],
+ "GET /api/push/niveles": [
+  "vision"
+ ],
+ "GET /api/recordatorios": [
+  "vision"
+ ],
+ "GET /api/servicios": [
+  "vision"
+ ],
+ "GET /api/sesion": [
+  "agente",
+  "code",
+  "vision"
+ ],
+ "GET /api/sugeridos": [
+  "vision"
+ ],
+ "GET /api/term/auth": [],
+ "GET /api/term/lista": [
+  "vision"
+ ],
+ "GET /api/term/vigente": [],
+ "GET /api/uso/medir": [
+  "vision"
+ ],
+ "GET /api/voz": [
+  "agente",
+  "vision"
+ ],
+ "POST /api/accion": [],
+ "POST /api/agente": [],
+ "POST /api/ajustes/ceo": [],
+ "POST /api/auto": [],
+ "POST /api/avisos/leidos": [],
+ "POST /api/boton": [],
+ "POST /api/chat": [
+  "agente"
+ ],
+ "POST /api/chat/recuperar": [],
+ "POST /api/chat/vaciar": [],
+ "POST /api/code/accion": [
+  "code"
+ ],
+ "POST /api/code/ajustar": [
+  "code"
+ ],
+ "POST /api/code/crear": [
+  "code"
+ ],
+ "POST /api/code/ejecutar": [
+  "code"
+ ],
+ "POST /api/code/encargo": [
+  "code"
+ ],
+ "POST /api/code/esconder": [
+  "code"
+ ],
+ "POST /api/code/fs_borrar": [
+  "code"
+ ],
+ "POST /api/code/fs_carpeta": [
+  "code"
+ ],
+ "POST /api/code/fs_mover": [
+  "code"
+ ],
+ "POST /api/code/fs_subir": [
+  "code"
+ ],
+ "POST /api/code/adjuntar": [
+  "code"
+ ],
+ "POST /api/code/mandar": [
+  "code"
+ ],
+ "POST /api/code/mostrar_responder": [
+  "code"
+ ],
+ "POST /api/code/proy_borrar": [
+  "code"
+ ],
+ "POST /api/code/proy_estudios": [
+  "code"
+ ],
+ "POST /api/code/proy_nuevo": [
+  "code"
+ ],
+ "POST /api/code/proy_rec_agregar": [
+  "code"
+ ],
+ "POST /api/code/proy_rec_borrar": [
+  "code"
+ ],
+ "POST /api/code/proy_rec_ver": [
+  "code"
+ ],
+ "POST /api/code/responder": [
+  "code"
+ ],
+ "POST /api/code/retomar": [
+  "code"
+ ],
+ "POST /api/code/sudo": [
+  "code"
+ ],
+ "POST /api/conversa": [
+  "agente"
+ ],
+ "POST /api/dictado": [
+  "agente"
+ ],
+ "POST /api/dispositivos/borrar": [
+  "code"
+ ],
+ "POST /api/estudio/aprobar": [],
+ "POST /api/estudio/subir/cancelar": [],
+ "POST /api/estudio/subir/cerrar": [],
+ "POST /api/estudio/subir/iniciar": [],
+ "POST /api/estudio/subir/parte": [],
+ "GET /api/cuentas": [],
+ "GET /api/cuentas/pantalla": [],
+ "POST /api/cuentas/cerrar": [],
+ "POST /api/cuentas/codigo": [],
+ "POST /api/cuentas/cookies": [],
+ "POST /api/cuentas/credenciales": [],
+ "POST /api/cuentas/escribir": [],
+ "POST /api/cuentas/listo": [],
+ "POST /api/cuentas/olvidar": [],
+ "POST /api/cuentas/pedir": [],
+ "POST /api/cuentas/tecla": [],
+ "POST /api/cuentas/tocar": [],
+ "POST /api/identificar": [],
+ "POST /api/informe/estado": [],
+ "POST /api/laboratorio/activo": [],
+ "POST /api/login": [],
+ "POST /api/memoria": [],
+ "POST /api/mensaje/fijar": [],
+ "POST /api/passkey/entrar": [],
+ "POST /api/passkey/opciones": [],
+ "POST /api/passkey/registro": [
+  "code"
+ ],
+ "POST /api/passkey/registro/opciones": [
+  "code"
+ ],
+ "POST /api/proyecto_subir": [
+  "code"
+ ],
+ "POST /api/push/baja": [
+  "code"
+ ],
+ "POST /api/push/niveles": [],
+ "POST /api/push/suscribir": [
+  "code"
+ ],
+ "POST /api/recordatorios/accion": [],
+ "POST /api/salir": [
+  "code",
+  "vision"
+ ],
+ "POST /api/salir/todo": [
+  "code"
+ ],
+ "POST /api/subir": [],
+ "POST /api/term/cerrar": [],
+ "POST /api/term/crear": [],
+ "POST /api/totp/activar": [
+  "code"
+ ],
+ "POST /api/totp/preparar": [
+  "code"
+ ],
+ "POST /api/totp/verificar": [
+  "code"
+ ],
+ "POST /api/uso": [],
+ "POST /api/uso/medir": []
+}

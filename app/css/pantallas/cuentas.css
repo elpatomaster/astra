@@ -1,0 +1,47 @@
+/* Cuentas: la captura es el control y todo lo demás se agrupa por tarea, en una sola columna.
+   Solo tokens; el ancho de la captura y el alto real los pone la vista (aspect-ratio por CSSOM). */
+.cu-grid { display: grid; gap: var(--e-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) {
+  .cu-grid { grid-template-columns: minmax(0, 800px) 320px; gap: var(--e-5); justify-content: start; }
+}
+.cu-pantalla { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); touch-action: manipulation; }
+.cu-img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.cu-marca { position: absolute; width: 28px; height: 28px; border: 2px solid var(--acento); border-radius: 50%; background: transparent; transform: translate(-50%, -50%); pointer-events: none; }
+.cu-lado { display: grid; gap: var(--e-4); min-width: 0; }
+.cu-pie { display: grid; gap: var(--e-2); }
+.cu-campo-fila { display: flex; align-items: center; gap: var(--e-2); }
+.cu-campo-fila .field { flex: 1; min-width: 0; }
+.cu-ojo, .cu-ojo-cred { width: var(--tap); min-height: var(--tap); padding: 0; flex: none; }
+.cu-cred { display: grid; gap: var(--e-2); }
+.cu-cred-campo { display: grid; gap: var(--e-1); min-width: 0; color: var(--texto-2); font-size: var(--t-s); }
+.cu-cred-campo .field { width: 100%; }
+.cu-cred-fila { display: flex; align-items: end; gap: var(--e-2); }
+.cu-cred-fila .cu-cred-campo { flex: 1; min-width: 0; }
+.cu-cred-entrar { width: 100%; }
+.cu-cred-nota { margin: 0; color: var(--texto-2); font-size: var(--t-s); line-height: 1.4; }
+.cu-olvidar { justify-self: start; }
+.cu-ext { display: grid; gap: var(--e-2); }
+.cu-ext-traer { width: 100%; min-height: var(--tap); }
+.cu-teclas { padding-top: var(--e-1); }
+.cu-teclas .bt { flex: 1 1 auto; min-height: var(--tap); }
+.cu-terminar { display: grid; gap: var(--e-3); }
+.cu-oauth { display: grid; gap: var(--e-3); justify-items: start; }
+.cu-oauth .cu-campo-fila { width: 100%; }
+.cu-oauth-txt { margin: 0; color: var(--texto-2); font-size: var(--t-s); line-height: 1.4; }
+.cu-google-abrir { text-decoration: none; }
+.cu-conectar { flex: none; }
+.cu-aviso { margin: 0; color: var(--aviso); font-size: var(--t-s); line-height: 1.4; }
+.cu-listo { width: 100%; }
+.cu-cerrar { justify-self: start; }
+.cu-abierta { color: var(--acento); border-color: color-mix(in oklab, var(--acento) 50%, transparent); }
+.cu-ok { color: var(--ok); }
+.cu-google { color: var(--texto-2); }
+.cu-fila-abierta { cursor: pointer; border-radius: var(--r-s, 10px); }
+.cu-fila-abierta:hover { background: var(--hover); }
+.cu-fila-abierta:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.cu-motivo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cu-flecha { flex: none; width: 18px; height: 18px; color: var(--texto-3); }
+@media (max-width: 899px) {
+  .cu-pantalla { margin-inline: calc(var(--e-4) * -1); border-radius: 0; border-inline: 0; }
+  .cu-pie { position: sticky; bottom: 0; z-index: 2; background: var(--fondo); padding-block: var(--e-2); }
+}

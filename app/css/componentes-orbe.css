@@ -1,0 +1,19 @@
+/* Orbe de Astra (app/orbe.js, SVG): los colores salen de estas variables (--o-*) y los estados de Code las tiñen. */
+.jv-orbe { --o-base: var(--accent); --o-claro: color-mix(in oklab, var(--o-base) 45%, var(--blanco)); --o-medio: color-mix(in oklab, var(--o-base) 72%, var(--negro));
+  --o-oscuro: color-mix(in oklab, var(--o-base) 48%, var(--negro)); --o-hondo: color-mix(in oklab, var(--o-base) 28%, var(--negro)); --o-sombra: var(--negro);
+  position: relative; display: inline-block; width: 28px; height: 28px; vertical-align: middle; }
+.jv-orbe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.inicio-orbe { display: flex; justify-content: center; margin: 24px 0; }
+.inicio-frase { margin: 0; max-width: 20ch; font-size: 26px; font-weight: 300; line-height: 1.25; letter-spacing: -.01em; color: var(--fg); opacity: 0; animation: inicio-sube .9s var(--ease) .5s forwards; }
+@keyframes inicio-sube { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.esqueleto { height: 64px; margin: 14px 0; border-radius: 14px; background: linear-gradient(90deg, var(--surface) 0%, var(--raised) 50%, var(--surface) 100%); background-size: 200% 100%; animation: brillo 1.6s linear infinite; }
+@keyframes brillo { to { background-position: -200% 0; } }
+
+.toast { position: absolute; z-index: 80; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 16px; border-radius: 16px; background: var(--fg); color: var(--sobre-tinta); font-size: 14px; font-weight: 500; text-align: center; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
+.toast.show { opacity: 1; transform: none; }
+/* Aviso de versión nueva (actualizar.js): barra abajo, por encima del nav y del composer */
+.aviso-version { position: fixed; z-index: 90; left: 12px; right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center;
+  justify-content: center; gap: 12px; padding: 10px 14px; border-radius: 14px;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+  font: 14px var(--sans); }

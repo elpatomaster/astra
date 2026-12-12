@@ -1,0 +1,18 @@
+/* Cambio de vista con View Transitions (Fase 2.5). Lo dispara irAnim() en app.js; sin la API o con movimiento reducido no corre nada de esto.
+   Todo lo que cruza es la página; lo que lleva nombre (título y marca del riel) se cruza aparte y no se mueve. El orbe grande de Hoy NO lleva nombre:
+   su viaje es el FLIP de orbe_grande.js. Duración y curva: tokens.css (--d-3, --c-ida-vuelta); con reduced-motion los tokens valen 1 ms. */
+#title { view-transition-name: titulo; }
+#marca-orbe { view-transition-name: marca; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--d-3); animation-timing-function: var(--c-ida-vuelta); }
+::view-transition-old(titulo), ::view-transition-new(titulo), ::view-transition-old(marca), ::view-transition-new(marca) { animation-duration: var(--d-3); animation-timing-function: var(--c-ida-vuelta); }
+::view-transition-group(titulo), ::view-transition-group(marca) { animation: none; }   /* no se mueven: solo se cruzan (opacity) */
+:root::view-transition { pointer-events: none; }   /* los toques llegan a la página viva, no a la captura */
+
+/* mientras corre la transición la vista nueva no repite su propia entrada (vista-in de cascara-pulido.css): sería un doble fundido */
+html.vt-activa .view:not([hidden]) { animation: none; }
+.view.sin-entrada:not([hidden]) { animation: none; }   /* y tampoco al terminar (si no, vista-in arranca de nuevo desde opacity 0) */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

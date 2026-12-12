@@ -1,0 +1,78 @@
+/* Hoy (chat vacío) y el orbe grande de Entrada y Hoy. Copiado de muestrario/css/pantallas/inicio.css (+ las reglas de orbe de componentes.css).
+   Nodo: vistas/hoy.js (hoyVacio); orbe: orbe_grande.js. Saludo serif contra interfaz chica y precisa. Solo se anima transform/opacity/filter. */
+
+/* ---------- orbe grande: sitio (medido, centro = foco de la escena), forma (viaja) y mira (sigue al puntero) ---------- */
+.orbe-sitio { display: grid; place-items: center; }
+.orbe-sitio-g { width: var(--orbe-g); height: var(--orbe-g); flex: none; }
+.orbe-forma, .orbe-mira { display: grid; place-items: center; }
+.orbe-mira { will-change: transform; }
+.orbe-mira.respira { animation: orbe-respira calc(var(--d-5) * 4) var(--c-ida-vuelta) infinite alternate; }
+@keyframes orbe-respira { from { transform: scale(1); } to { transform: scale(1.035); } }
+/* el viaje a la marca: la forma sale de su sitio a una capa fija (sin soltar su animación) */
+.orbe-viaje { position: fixed; inset: 0; z-index: var(--z-senales); pointer-events: none; }
+.orbe-forma.viajando { position: fixed; margin: 0; will-change: transform, opacity; }
+
+/* ---------- Hoy ---------- */
+.inicio.hoy-col { width: 100%; max-width: var(--col); margin: 0 auto; padding: clamp(var(--e-3), 3vh, var(--e-6)) var(--e-4) var(--e-4); gap: var(--e-5); align-items: center; text-align: center; }
+.hoy-col .inicio-orbe { margin: 0; }
+.saludo { width: 100%; display: flex; flex-direction: column; align-items: center; margin: 0; font-family: var(--serif); font-size: var(--t-voz); font-weight: 400; line-height: 1.04; letter-spacing: var(--tracking-voz); color: var(--texto); }
+.saludo .linea-2 { font-size: clamp(22px, 2.3vw, 28px); color: var(--texto-3); margin-top: var(--e-1); letter-spacing: var(--tracking-voz); min-height: 1.25em; text-wrap: balance; }
+/* la línea con máscara: el texto sube desde abajo del recorte */
+.saludo .linea, .lock-saludo .linea { display: block; overflow: hidden; padding: .04em .02em .16em; margin-bottom: -.1em; }
+.saludo .linea > span, .lock-saludo .linea > span { display: block; }
+
+.hoy { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.hoy li { display: flex; min-width: 0; }
+.tj { display: flex; flex-direction: column; gap: var(--e-1); width: 100%; min-height: 136px; padding: var(--e-4); border-radius: var(--r-l); color: var(--texto); font: inherit; text-align: left;
+  transition: border-color var(--d-2) var(--c-salida), background var(--d-2) var(--c-salida), transform var(--d-1) var(--c-salida); }
+button.tj:hover { border-color: color-mix(in oklab, var(--tinta) 30%, transparent); background: color-mix(in oklab, var(--fondo) 50%, transparent); }
+button.tj:active { transform: scale(.985); }
+.tj-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e-2); margin-bottom: auto; min-height: 56px; }
+.tj-rotulo { font-size: var(--t-micro); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); }
+.tj-titulo { font-size: var(--t-l); font-weight: 560; line-height: 1.2; margin-top: var(--e-3); letter-spacing: -.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.tj-detalle { font-size: var(--t-s); color: var(--texto-3); }
+.tj-valor { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.tj-valor b { font-size: var(--t-l); font-weight: 600; }
+.tj-valor small { font-size: var(--t-micro); color: var(--texto-3); margin-top: 1px; }
+.tj-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-full); background: color-mix(in oklab, var(--tinta) 8%, transparent); color: var(--texto-2); }
+.tj-ico .i { width: 20px; height: 20px; }
+.tj-v-agentes, .tj-v-pcs { display: inline-flex; align-items: center; gap: var(--e-2); height: 40px; }
+.tj-punto { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: var(--r-full); background: var(--texto-3); flex: none; }
+.tj-punto-ok { background: var(--ok); }
+.tj-punto-aviso, .tj-punto-necesita { background: var(--aviso); }
+.tj-punto-necesita::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--aviso); animation: hoy-onda calc(var(--d-5) * 1.8) var(--c-salida) infinite; }
+@keyframes hoy-onda { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+
+/* sugerencias contextuales (de los mismos datos) */
+/* una sola fila de chips sueltos, sin caja (la clase vieja .sug de chat-acciones.css era la pastilla de cada chip: por eso el contenedor se llama hoy-sug) */
+.hoy-col .hoy-sug { display: flex; flex-wrap: nowrap; justify-content: center; gap: var(--e-2); width: 100%; }
+.hoy-col .hoy-sug .cv-chip { flex: none; }
+.hoy-col .hoy-sug[hidden] { display: none; }
+
+/* esqueleto mientras carga /api/estado: mismo alto que las tarjetas, así no hay saltos */
+.hoy-carga .esq-tj { width: 100%; min-height: 136px; margin-top: 0; }
+.hoy-carga .esq-tj .esq-l4 { width: 55%; } .hoy-carga .esq-tj .esq-l5 { width: 80%; margin-top: auto; }
+
+/* lo que se va cuando llega el primer mensaje (un fantasma que se apaga; el orbe viaja aparte) */
+.hoy-fantasma { position: fixed; z-index: var(--z-contenido); margin: 0; pointer-events: none; }
+
+@media (max-width: 899px) {
+  .inicio.hoy-col { --orbe-g: 124px; padding: var(--e-2) var(--e-4) var(--e-3); gap: var(--e-3); }   /* el celu ya gasta arriba en pestañas, días y encargos: el orbe grande achica por token */
+  .hoy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
+  .tj { min-height: 100px; padding: var(--e-3) var(--e-3) var(--e-3) var(--e-4); }
+  .tj-cab { min-height: 40px; }
+  .tj-titulo { font-size: var(--t-m); margin-top: var(--e-2); }
+  .tj-ico, .tj-v-agentes, .tj-v-pcs { height: 36px; }
+  .tj-ico { width: 36px; }
+  .hoy .anillo { width: 48px; height: 48px; }
+  .hoy-carga .esq-tj { min-height: 100px; }
+  .hoy-col .hoy-sug { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding: 4px 0; margin: -4px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbe-mira.respira, .tj-punto-necesita::after { animation: none; }
+}
+
+/* ORBE-FONDO-1: el orbe grande queda detrás de la charla (fondo.js), en el foco de la escena; no tapa nada ni recibe clics */
+#orbe-fondo { position: fixed; left: 0; top: 0; z-index: var(--z-escena); transform: translate(-50%, -50%); opacity: .4; pointer-events: none; }
+#orbe-fondo[hidden] { display: none; }

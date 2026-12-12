@@ -1,0 +1,35 @@
+/* Visor de memoria (memoria.js) */
+.mem-panel { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; padding: 12px 16px 16px; gap: 10px; overflow: hidden; animation: dict-entra .2s var(--ease); }
+.mem-barra { display: flex; align-items: center; justify-content: space-between; }
+.mem-titulo { font-size: 18px; font-weight: 600; }
+.mem-buscar { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--blanco) 5%, transparent); color: var(--fg); font: inherit; }
+.mem-lista { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.mem-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
+.mem-texto { font-size: 15px; }
+.mem-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.mem-chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--blanco) 7%, transparent); color: var(--dim); }
+.mem-chip.ent { color: var(--accent); }
+.mem-chip.aviso { color: var(--warn); }
+.mem-chip.priv { color: var(--bad); }
+.mem-conex { align-self: flex-start; background: none; border: 0; color: var(--accent); padding: 0; font: inherit; font-size: 13px; cursor: pointer; }
+.mem-vecinos { margin: 0; padding-left: 18px; color: var(--dim); font-size: 13px; }
+.mem-acciones { display: flex; gap: 8px; }
+.mem-btn { padding: 6px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--sobre-acento); font: inherit; font-size: 13px; cursor: pointer; }
+.mem-btn.ghost { background: none; color: var(--fg); border-color: var(--line); }
+.mem-vacio { color: var(--dim); text-align: center; padding: 24px 0; }
+@media (prefers-reduced-motion: reduce) { .mem-panel { animation: none; } }
+.mem-vistas { display: flex; gap: 8px; }
+.mem-vistas .mem-btn[aria-pressed="true"] { background: var(--accent); color: var(--sobre-acento); border-color: var(--accent); }
+.mem-redcont { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.mem-red { width: 100%; height: 52vh; background: color-mix(in srgb, var(--blanco) 3%, transparent); border: 1px solid var(--line); border-radius: 12px; touch-action: none; }
+.mem-redbarra { display: flex; gap: 8px; flex-wrap: wrap; }
+.mem-arista { stroke: var(--line); stroke-width: 1; }
+.mem-arista.activa { stroke: var(--accent); stroke-width: 1.6; }
+.mem-nodo { fill: var(--accent); fill-opacity: .75; stroke: var(--bg); stroke-width: 1.5; cursor: pointer; outline: none; transition: fill-opacity .2s var(--ease); }
+.mem-nodo.pendiente { fill: var(--warn); }
+.mem-nodo.priv { fill: var(--bad); }
+.mem-nodo.vec, .mem-nodo.hit { fill-opacity: 1; stroke: var(--fg); }
+.mem-nodo.sel { fill-opacity: 1; stroke: var(--fg); stroke-width: 2.5; }
+.mem-nodo:focus-visible { stroke: var(--fg); stroke-width: 3; }
+.mem-ficha { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .mem-nodo { transition: none; } }

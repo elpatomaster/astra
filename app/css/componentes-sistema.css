@@ -1,0 +1,34 @@
+/* ---------- av-sistema (problemas del sistema) ---------- */
+.av-sistema { margin: 4px 12px 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; min-height: 32px; border-radius: 999px; background: var(--surface); color: var(--dim); border: 1px solid var(--raised); font-size: 13px; }
+.av-sistema .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: 0 0 auto; }
+
+.voz-pantalla { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 8px 12px 0; background: var(--bg); }
+.voz-pantalla[hidden] { display: none !important; }
+.voz-orbe { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.voz-escena { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 0 18px; }
+.voz-escena:empty { display: none; }
+.voz-escena .jv-orbe { display: none; }
+.voz-escena .vivo-dest { height: 56px; }
+.voz-escena .vivo-dest .esc { position: relative; left: auto; top: auto; }
+.voz-escena .esc { width: 56px; height: 56px; }
+.voz-escena .vivo-txt { font-size: 14px; }
+.voz-tira { flex: none; align-self: stretch; width: calc(100% + 24px); margin: auto -12px 0; margin-top: auto; padding: 10px 16px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.voz-tira .conv-sub { background: none; margin: 0; padding: 0; font-size: 18px; max-height: 38vh; }
+.voz-tira .conv-nivel { margin: 0 0 8px; height: 26px; justify-content: flex-start; align-items: center; }
+.conv-estado { margin: 0 0 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.conv-estado[data-estado="escucha"] { color: var(--accent); }
+.conv-estado[data-estado="sinred"], .conv-estado[data-estado="mic"] { color: var(--warn); }
+.conv-sub.error { color: var(--warn); font-style: normal; }
+body.en-voz #nav, body.en-voz #modo, body.en-voz #composer { display: none; }
+body.terminal #nav, body.terminal #modo, body.terminal #composer { display: none; }
+
+/* A13: los contadores del menú van a la derecha de la fila, no como globo sobre el ícono (tapaba la campana y el libro). Informes: número tenue; Avisos (los que piden acción): píldora de acento. Con la barra retraída (solo íconos) quedan en la esquina del ícono. */
+nav.tabs button:has(.badge) .ico { position: static; }
+nav.tabs button .badge { top: 50%; right: 14px; transform: translateY(-50%); }
+nav.tabs #badge-inf { background: none; color: var(--dim); font: 500 12.5px/16px var(--sans); padding: 0; }
+.app.lado-mini nav.tabs button:has(.badge) .ico { position: relative; }
+.app.lado-mini nav.tabs button .badge { top: -2px; right: 6px; transform: none; }
+.app.lado-mini nav.tabs #badge-inf { background: var(--accent); color: var(--on-accent); padding: 0 4px; font-weight: 600; font-size: 11px; }
+
+nav.tabs button.fila-modo.atencion .ico { position: relative; }
+nav.tabs button.fila-modo.atencion .ico::after { content: ""; position: absolute; top: 1px; right: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); animation: dict-late 1.6s ease-in-out infinite; }

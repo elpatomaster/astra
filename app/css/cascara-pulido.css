@@ -1,0 +1,38 @@
+/* ---------- Pulido (UI-PULIDO): transiciones, ancho de lectura en la PC, marca, vacíos ---------- */
+/* Cambiar de sección: la vista nueva entra con un fundido corto y sube 6 px (nada que rebote). */
+.view:not([hidden]) { animation: vista-in .22s var(--ease); }
+.view.mapa:not([hidden]) { animation-name: vista-fundido; }   /* el lienzo no se mueve: solo aparece */
+@keyframes vista-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes vista-fundido { from { opacity: 0; } to { opacity: 1; } }
+.modo button, .seg, .chip, .dia, .hilo { transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+.modo button:hover:not([aria-pressed="true"]) { color: var(--dim); }
+.icon-btn { transition: background .15s, transform .15s var(--ease); }
+.icon-btn:active { transform: scale(.92); }
+.toast.show { animation: toast-in .32s var(--ease); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.pill:not([hidden]) { animation: pill-in .26s var(--ease); }
+@keyframes pill-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+.sugeridos:not([hidden]) > * { animation: in .3s var(--ease) both; }
+.sugeridos > :nth-child(2) { animation-delay: .03s; } .sugeridos > :nth-child(3) { animation-delay: .06s; } .sugeridos > :nth-child(4) { animation-delay: .09s; }
+
+/* Vacío: una marca chica (el orbe de Astra apagado) arriba del texto. */
+.vacio::before { content: ""; display: block; width: 40px; height: 40px; margin: 0 auto 14px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent) 0 22%, transparent 26%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line); }
+
+
+@media (min-width: 820px) {
+  /* Ancho de lectura: en la PC el chat y las listas no se estiran a 1200 px. */
+  .log { padding-inline: max(20px, calc((100% - 760px) / 2)); }
+  #composer, .sugeridos, .cita, .tira, .cd-sug#sug-cmd { margin-inline: max(12px, calc((100% - 784px) / 2)); }
+  .pad { padding-inline: max(20px, calc((100% - 760px) / 2)); }
+  .dias, .fijados { padding-inline: max(16px, calc((100% - 768px) / 2)); }
+  .msg.me { max-width: min(84%, 34rem); }
+}
+/* Filas que se deslizan de costado: se desvanecen contra el borde (se nota que hay más), no se cortan secas. */
+.sugeridos, .dias, .fijados { -webkit-mask-image: linear-gradient(90deg, var(--negro) calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, var(--negro) calc(100% - 28px), transparent); }
+@media (min-width: 820px) { .hilos { padding-inline: max(0px, calc((100% - 784px) / 2)); } .sugeridos, .dias, .fijados { -webkit-mask-image: none; mask-image: none; } }
+/* Forma del tablero (solo el celu la usa): Auto | Anillo | Árbol, arriba en el panel de Filtros. */
+.mapa-forma { flex: 1 0 100%; }
+.mapa-forma .seg { flex: 1; }
+@media (min-width: 641px) { .mapa-forma { display: none; } }

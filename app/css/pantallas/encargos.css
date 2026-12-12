@@ -1,0 +1,23 @@
+/* Tarjetas de encargos del chat (encargos.js) */
+.encs { position: sticky; top: 98px; z-index: 2; padding: 6px 16px; background: var(--bg); border-bottom: 1px solid var(--line); max-height: 45vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.encs-cab { display: flex; align-items: center; justify-content: space-between; background: none; border: 0; color: var(--dim); font: inherit; font-size: 12px; padding: 2px 2px; cursor: pointer; }
+.encs-n { color: var(--accent); }
+.encs-cab.espera .encs-tit, .encs-cab.espera .encs-n { color: var(--warn); }
+.enc { position: relative; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 3px; animation: dict-entra .2s var(--ease); }
+.enc.espera { border-color: var(--warn); }
+.enc-fila { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+.enc-estado { font-weight: 600; color: var(--accent); }
+.enc-fallada .enc-estado { color: var(--bad); }
+.enc-reposo .enc-estado, .enc-cancelada .enc-estado { color: var(--dim); }
+.enc.espera .enc-estado { color: var(--warn); }
+.enc-trabajando .enc-estado::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--accent); animation: dict-late 1.6s ease-in-out infinite; }
+.enc-obj { font-size: 14px; }
+.enc-ult { font-size: 12px; color: var(--dim); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.enc-sello { font-size: 11px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 36px; }
+.enc-sello::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.enc-sello.ok { color: var(--ok); }
+.enc-sello.mal { color: var(--bad); }
+.enc-sello.sin { color: var(--warn); }
+.enc-ver { position: absolute; right: 8px; bottom: 6px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; padding: 2px 4px; }
+@media (prefers-reduced-motion: reduce) { .enc { animation: none; } .enc-trabajando .enc-estado::after { animation: none; } }
+

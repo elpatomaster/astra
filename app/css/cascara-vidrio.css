@@ -1,0 +1,56 @@
+/* ---------- Superficies sobre la escena viva (Fase 2.1) ----------
+   Detrás de todo hay un lienzo con la escena (#vida, fondo.js); lo que antes era opaco y lo tapaba ahora deja verla:
+   vidrio (translúcido + blur) en lo que flota o es una banda; translúcido sin blur en las muchas tarjetas de una lista (el blur
+   por tarjeta cuesta); sólido solo en lo denso (código, terminal, tablero). Se carga después de las pantallas: pisa sus fondos
+   con el mismo peso, sin tocar esos archivos. */
+.bar { border-bottom-color: var(--vidrio-linea); }
+
+/* bandas pegajosas del chat y de Code */
+.hilos, .dias, .fijados, .encs, .mapa-barra { background: var(--velo); border-bottom-color: var(--vidrio-linea); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+.cd-pie { background: var(--velo-fuerte); border-top-color: var(--vidrio-linea); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+.dt-panel { background: var(--velo-fuerte); -webkit-backdrop-filter: blur(var(--blur-fuerte)); backdrop-filter: blur(var(--blur-fuerte)); }
+
+/* lo que flota: el composer, la franja de sistema, la cita */
+.composer, .cita, .av-sistema, .cd-sug, .cd-encola { background: var(--vidrio); border-color: var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+.composer:focus-within { border-color: color-mix(in oklab, var(--acento) 55%, transparent); box-shadow: inset 0 1px 0 var(--vidrio-arriba), 0 0 0 3px var(--acento-suave), var(--sombra-2); }
+.menu-adj, .cd-cupo-pop { background: var(--velo-fuerte); border-color: var(--vidrio-linea); -webkit-backdrop-filter: blur(var(--blur-fuerte)); backdrop-filter: blur(var(--blur-fuerte)); }
+@supports not (backdrop-filter: blur(1px)) {
+  .hilos, .dias, .fijados, .encs, .mapa-barra, .cd-pie, .dt-panel, .composer, .cita, .av-sistema, .cd-sug, .cd-encola, .menu-adj, .cd-cupo-pop { background: var(--vidrio-sol); }
+}
+
+/* tarjetas de una lista: translúcidas, sin blur */
+.burbuja, .resumen, .corrida, .est-esp, .est-franja { background: color-mix(in oklab, var(--fondo) 84%, transparent); border-color: var(--vidrio-linea); }
+.msg.me, .msg.me.fuera > .burbuja { background: color-mix(in oklab, var(--sup-2) 82%, transparent); }
+/* lo denso va sólido (derivado del tema): tarjetas de Code con texto y preguntas; la escena no pasa por detrás */
+.cd-card, .cd-todos { background: var(--sup-1); border-color: var(--vidrio-linea); }
+
+/* velo: donde se lee mucho (una charla de Code, un informe abierto) la escena baja de intensidad; fondo.js pone data-velo */
+#vida { transition: opacity var(--d-3) var(--c-salida); }
+html[data-velo="1"] #vida { opacity: .38; -webkit-mask-image: linear-gradient(90deg, var(--negro) 0, var(--negro) calc(50% - 420px), color-mix(in srgb, var(--negro) 10%, transparent) calc(50% - 370px), color-mix(in srgb, var(--negro) 10%, transparent) calc(50% + 370px), var(--negro) calc(50% + 420px), var(--negro) 100%); mask-image: linear-gradient(90deg, var(--negro) 0, var(--negro) calc(50% - 420px), color-mix(in srgb, var(--negro) 10%, transparent) calc(50% - 370px), color-mix(in srgb, var(--negro) 10%, transparent) calc(50% + 370px), var(--negro) calc(50% + 420px), var(--negro) 100%); }   /* charla de Code: la señal ASCII se apaga detrás de la columna de lectura y queda de textura a los costados */
+@media (max-width: 820px) { html[data-velo="1"] #vida { opacity: .12; -webkit-mask-image: none; mask-image: none; } }   /* celu: la columna ocupa todo el ancho */
+html[data-velo="2"] #vida { opacity: .2; }
+html[data-velo="4"] #vida { opacity: .26; }   /* Code (bandeja, sin charla abierta): la señal ASCII como textura, no como imagen */
+html[data-velo="3"] #vida { opacity: .42; }   /* chat con mensajes: la escena sigue viva pero tenue detrás del texto */
+
+/* franja "N problemas del sistema": misma columna y mismo eje que el composer, pegada a él como una sola pieza (pestaña que lo corona) */
+.av-sistema { margin-block: 4px 0; width: auto; justify-content: flex-start; border-radius: 18px 18px 0 0; border-bottom-color: transparent; box-shadow: inset 0 1px 0 var(--vidrio-arriba); }
+.app:has(#av-sistema:not([hidden])) #composer { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* halo de lectura: el color del fondo, suave, detrás del bloque de texto (sin caja visible); la escena sigue viéndose alrededor */
+.saludo, .lock-saludo, .tagline { position: relative; z-index: 0; }
+.saludo::before, .lock-saludo::before, .tagline::before { content: ""; position: absolute; z-index: -1; inset: -36px -14%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in oklab, var(--fondo) 94%, transparent) 0, color-mix(in oklab, var(--fondo) 84%, transparent) 55%, transparent 100%); }
+.saludo { text-shadow: 0 0 22px var(--fondo), 0 0 8px var(--fondo); }
+.lock-saludo, .tagline { text-shadow: 0 0 18px var(--fondo), 0 0 6px var(--fondo); }
+.saludo::before { inset: -40px -10%; }
+
+/* Entrada: el botón primario deshabilitado sigue leyéndose como botón (acento lleno atenuado hacia el fondo, texto del tema) */
+.lock .btn.primary[disabled] { opacity: 1; background: color-mix(in oklab, var(--acento) 78%, var(--fondo)); color: var(--sobre-acento); }
+.field::placeholder { color: var(--texto-2); opacity: 1; }
+@media (min-width: 820px) { .av-sistema { margin-inline: max(12px, calc((100% - 784px) / 2)); } }
+
+/* PC: sin blur donde se escribe y se lee (medido 2026-12-06 en la app real: cada tecla tardaba ~96 ms en pintar, ~48 ms sin estos blur).
+   Cada backdrop-filter se vuelve a calcular sobre la escena viva en cada cuadro. El riel (#nav) conserva el vidrio (lo exige matriz_check). */
+@media (min-width: 820px) {
+  .hilos, .composer, .av-sistema, #log .msg.bot > .burbuja { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in oklab, var(--fondo) 88%, transparent); }
+}

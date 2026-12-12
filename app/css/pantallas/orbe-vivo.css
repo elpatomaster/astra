@@ -1,0 +1,25 @@
+/* orbe_vivo.js: capa de señales (no se toca ni mueve nada) y orbes apagados sin conexión */
+.ov-capa { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.ov-b { position: absolute; width: 9px; height: 9px; margin: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--o-claro), var(--accent) 55%, var(--o-medio)); transform: translate(-50%, -50%); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent); }
+.ov-orbita { position: absolute; width: 0; height: 0; animation: ov-giro 1.8s linear infinite; transition: opacity .25s; }
+.ov-orbita.sale { opacity: 0; }
+.ov-orbita i { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ov-orbita i:nth-child(1) { transform: translate(8px, 0); } .ov-orbita i:nth-child(2) { transform: translate(-4px, 7px); } .ov-orbita i:nth-child(3) { transform: translate(-4px, -7px); }
+.ov-cuenta { position: absolute; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; line-height: 16px; font-weight: 600; text-align: center; transition: opacity .25s; }
+.ov-cuenta.sale { opacity: 0; }
+.ov-orbita.fija { animation: none; }
+@keyframes ov-giro { to { transform: rotate(360deg); } }
+.ov-anillo { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 1.5px solid var(--warn); animation: ov-late 2.4s ease-in-out infinite; transition: opacity .25s; }
+.ov-anillo.fijo { animation: none; opacity: .9; }
+.ov-anillo.sale { opacity: 0; }
+@keyframes ov-late { 0%, 100% { transform: scale(.9); opacity: .55; } 50% { transform: scale(1.12); opacity: 1; } }
+.ov-dest { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ok); transform: translate(-50%, -50%); }
+.ov-dest.mal { border-color: var(--bad); }
+.ov-rayo { position: absolute; left: 0; top: 0; overflow: visible; }
+.jv-orbe { transition: filter .6s, opacity .6s; }
+.jv-orbe .jvo-bol { transition: opacity .6s; }
+/* sin conexión (2026-11-19, pedido del dueño): gris que respira lento; las bolitas se desvanecen en vez de caer y quedar quietas */
+@keyframes ov-dormir { 0%, 100% { opacity: .45; } 50% { opacity: .68; } }
+.orbe-off .jv-orbe { filter: grayscale(1); animation: ov-dormir 4s ease-in-out infinite; }
+.orbe-off .jv-orbe .jvo-bol { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .ov-orbita, .ov-anillo, .orbe-off .jv-orbe { animation: none; } .orbe-off .jv-orbe { opacity: .55; } .jv-orbe, .jv-orbe .jvo-bol { transition: none; } }

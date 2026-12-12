@@ -1,0 +1,33 @@
+/* PC con mouse: la fila se ve al pasar el mouse por el mensaje. Nunca display:none: el Tab las alcanza. */
+@media (hover: hover) and (min-width: 820px) {
+  .msg:hover > .msg-acc { opacity: 1; pointer-events: auto; }
+}
+/* Celu o cualquier pantalla sin mouse (tablet ancha incluida): solo la fila del último mensaje de Astra; las demás
+   acciones salen con el toque largo (abrirMenu). */
+@media (max-width: 819px), (hover: none) {
+  .log .msg.bot:last-of-type > .msg-acc { opacity: 1; pointer-events: auto; }
+}
+/* Foco de teclado: la fila aparece siempre. Va último: misma especificidad que las de arriba y sin media query. */
+.msg:focus-within > .msg-acc { opacity: 1; pointer-events: auto; }
+/* Pie de tus mensajes: acciones a la izquierda, hora y tildes a la derecha (tildes: reloj, ✓, ✓✓) */
+.pie-yo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.hora-tildes { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.hora-tildes .hora { margin: 0; }
+.tilde { position: relative; display: inline-block; width: 17px; height: 11px; color: var(--dim); }
+.tilde svg.i { position: absolute; top: 0; left: 0; width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tilde svg.i + svg.i { left: 5px; }
+.tilde.dos { color: var(--accent); }
+.tilde.reloj::before { content: ""; position: absolute; inset: 0 3px 0 3px; border: 1.5px solid currentColor; border-radius: 50%; }
+.tilde.fallo { color: var(--bad); }
+.tilde.fallo::before { content: "!"; position: absolute; left: 6px; top: -2px; font: 700 11px/1 var(--mono, monospace); }
+.acc-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0;
+  border: 0; border-radius: 10px; background: none; color: var(--dim); cursor: pointer; }
+.acc-btn:hover { background: var(--raised); color: var(--fg); }
+.acc-btn svg.i { width: 18px; height: 18px; }
+.firma { fill: var(--accent); stroke: none; }
+.acc-btn { position: relative; }
+.acc-btn .chispas i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: var(--accent); opacity: 0; animation: chispa .5s ease-out forwards; }
+.acc-btn .chispas i:nth-child(1) { --dx: -13px; --dy: -9px; } .acc-btn .chispas i:nth-child(2) { --dx: 0; --dy: -14px; } .acc-btn .chispas i:nth-child(3) { --dx: 13px; --dy: -9px; }
+@keyframes chispa { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .acc-btn .chispas i { animation: none; } }
+.acc-btn.pide-toque { color: var(--accent); animation: pulse 1.6s var(--ease) 4; }

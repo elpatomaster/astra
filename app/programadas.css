@@ -1,0 +1,98 @@
+/* Programadas (app/programadas.js): tareas que un agente hace solo. Solo variables de app.css. */
+.prg-cuerpo { display: flex; flex-direction: column; gap: 12px; padding: 12px 0 32px; }
+.prg-grow { flex: 1; min-width: 0; }
+.prg-top { display: flex; align-items: flex-start; gap: 12px; }
+.prg-top .btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.prg-h1 { margin: 4px 0 0; font-size: 24px; line-height: 1.25; }
+.prg-h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.prg-sub { margin: 0; color: var(--dim); font-size: 14px; overflow-wrap: anywhere; }
+.prg-lista { display: flex; flex-direction: column; gap: 10px; }
+.prg-tarjeta { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.prg-tarjeta.prg-off .prg-titulo, .prg-tarjeta.prg-off .prg-prox { opacity: .8; }   /* pausada: se atenúa el título, no el texto chico (contraste) */
+.prg-cab { display: flex; align-items: flex-start; gap: 10px; }
+.prg-titulo { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.prg-chip { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--dim); white-space: nowrap; align-self: flex-start; }
+.prg-activa { color: var(--ok); border-color: var(--ok); }
+.prg-corre { color: var(--accent); border-color: var(--accent); }
+.prg-espera { color: var(--warn); border-color: var(--warn); }
+.prg-prox { font-size: 15px; font-family: var(--mono); color: var(--fg); }
+.prg-ult { display: flex; flex-direction: column; gap: 4px; }
+.prg-res { margin: 0; font-size: 14px; color: var(--dim); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prg-aviso { padding: 8px 12px; border: 1px solid var(--warn); border-radius: 10px; color: var(--warn); font-size: 14px; }
+.prg-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.prg-fila .btn { min-height: 40px; }
+.prg-historial { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.prg-corrida { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.prg-c-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.prg-c-estado { font-weight: 600; font-size: 14px; }
+.prg-c-ok .prg-c-estado { color: var(--ok); }
+.prg-c-fallo .prg-c-estado { color: var(--bad); }
+.prg-c-esperando .prg-c-estado, .prg-c-saltada .prg-c-estado { color: var(--warn); }
+.prg-c-corriendo .prg-c-estado { color: var(--accent); }
+.prg-c-res { margin: 0; font-size: 14px; color: var(--dim); overflow-wrap: anywhere; white-space: pre-wrap; max-height: 9em; overflow: auto; }
+.prg-link { color: var(--accent); font-size: 14px; }
+.prg-form { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--accent); border-radius: 12px; background: var(--raised); }
+.prg-campo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--dim); }
+.prg-campo input, .prg-campo select, .prg-campo textarea { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 16px; font-family: inherit; }
+.prg-campo textarea { resize: vertical; }
+.prg-dias { display: flex; flex-wrap: wrap; gap: 6px; }
+.prg-dia { min-width: 48px; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--dim); font-size: 14px; }
+.prg-dia[aria-pressed="true"] { background: var(--raised); color: var(--fg); border-color: var(--accent); }
+.prg-nota { margin: 0; font-size: 13px; color: var(--faint); }
+.prg-err { margin: 0; color: var(--bad); font-size: 14px; }
+.prg-vacio { color: var(--dim); }
+.prg-error { padding: 24px 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+/* ===== Fase 3E: lenguaje del muestrario (vidrio, serif, chips de estado, estados de vista) ===== */
+.prg-cuerpo { gap: var(--e-4); padding: var(--e-3) 0 var(--e-6); }
+.prg-h1 { margin: 4px 0 0; font-family: var(--serif); font-size: var(--t-2xl); font-weight: 400; line-height: 1.08; letter-spacing: var(--tracking-voz); }
+.prg-sub, .prg-nota { color: var(--texto-3); font-size: var(--t-s); }
+.prg-tarjeta, .prg-form, .prg-esq .esq-tj {
+  background: var(--vidrio); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1); border-radius: var(--r-l); }
+@supports not (backdrop-filter: blur(1px)) { .prg-tarjeta, .prg-form { background: var(--vidrio-sol); } }
+.prg-tarjeta { padding: var(--e-4); gap: var(--e-3); }
+.prg-tarjeta.prg-off .prg-titulo, .prg-tarjeta.prg-off .prg-prox { opacity: .8; }   /* pausada: se atenúa el título, no el texto chico (contraste) */
+.prg-form { padding: var(--e-4); border-color: color-mix(in oklab, var(--acento) 45%, var(--vidrio-linea)); }
+.prg-titulo { font-size: var(--t-l); font-weight: 560; letter-spacing: -.01em; }
+.prg-prox { font-size: var(--t-m); color: var(--texto); }
+.prg-chip { padding: 3px 10px; border: 0; background: color-mix(in oklab, var(--tinta) 9%, transparent); color: var(--texto-2); font-size: var(--t-xs); font-weight: 500; }
+.prg-activa { background: var(--mas-ok); color: var(--ok); }
+.prg-corre { background: var(--acento-suave); color: var(--acento-t); }
+.prg-espera { background: var(--mas-aviso); color: var(--aviso); }
+.prg-aviso { border-color: color-mix(in oklab, var(--aviso) 45%, transparent); background: var(--mas-aviso); border-radius: var(--r-m); }
+.prg-corrida { border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); background: color-mix(in oklab, var(--tinta) 5%, transparent); }
+.prg-fila .btn, .prg-top .btn { min-height: var(--tap); border-radius: var(--r-full); padding-inline: var(--e-4); }
+.prg-fila .btn.small { padding-inline: var(--e-4); }
+.prg-campo input, .prg-campo select, .prg-campo textarea { border: 1px solid var(--vidrio-linea); border-radius: var(--r-m); background: color-mix(in oklab, var(--fondo) 55%, transparent); color: var(--texto); }
+.prg-campo input:focus-visible, .prg-campo select:focus-visible, .prg-campo textarea:focus-visible, .prg-dia:focus-visible { outline: 2px solid var(--foco-anillo); outline-offset: 1px; }
+.prg-dia { border-radius: var(--r-full); border: 1px solid var(--vidrio-linea); background: color-mix(in oklab, var(--fondo) 52%, transparent); transition: background var(--d-1) var(--c-salida), border-color var(--d-1) var(--c-salida); }
+.prg-dia[aria-pressed="true"] { background: var(--acento-suave); border-color: color-mix(in oklab, var(--acento) 50%, transparent); color: var(--texto); }
+.prg-link { color: var(--acento-t); display: inline-flex; align-items: center; min-height: var(--tap); }
+.prg-err { color: var(--mal); }
+/* PC: la lista usa el ancho en dos columnas; el formulario abierto queda a ancho de lectura */
+@media (min-width: 820px) {
+  .prg-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); align-items: start; }
+  .prg-form { max-width: 720px; }
+}
+/* carga / vacío / error */
+.prg-esq { gap: var(--e-3); }
+.prg-esq .esq-tj { min-height: 132px; padding: var(--e-4); margin: 0; }
+.prg-estado { display: grid; place-items: center; min-height: 40vh; }
+.prg-estado .ev { margin-inline: auto; }
+
+/* ===== Fase 3E ronda 2: marco común (lista.js), "Correr ahora" + menú "···", Próxima en sans ===== */
+.prg-nota { margin: 0; }
+.prg-prox { font-family: var(--sans); font-weight: 500; font-variant-numeric: tabular-nums; font-size: var(--t-m); color: var(--texto-2); }
+.prg-fila { align-items: center; }
+.prg-menu-wrap { position: relative; margin-left: auto; }
+.prg-mas { min-width: var(--tap); padding: 0; font-size: 20px; letter-spacing: .08em; line-height: 1; }
+.prg-menu { position: absolute; z-index: var(--z-cajon); right: 0; top: calc(100% + 6px); display: flex; flex-direction: column; min-width: 200px; padding: var(--e-1); border-radius: var(--r-m); background: color-mix(in oklab, var(--fondo) 92%, var(--tinta)); border: 1px solid var(--vidrio-linea); box-shadow: var(--sombra-2); }
+.prg-menu[hidden] { display: none; }
+.prg-item { justify-content: flex-start; width: 100%; min-height: var(--tap); border-radius: var(--r-s); background: none; border: 0; padding-inline: var(--e-3); }
+.prg-item:hover { background: var(--hover); }
+.prg-item:focus-visible, .prg-mas:focus-visible { outline: 2px solid var(--foco-anillo); outline-offset: 1px; }
+.prg-item.danger { color: var(--mal); }
+.prg-item.danger.armed { background: var(--mal); color: var(--sobre-relleno); }
+.prg-tarjeta:has(.prg-menu:not([hidden])) { position: relative; z-index: 3; }
+.prg-lista, .lt-programadas .lt-cuerpo { min-width: 0; }

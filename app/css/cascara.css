@@ -1,0 +1,9 @@
+/* ---------- Marco ---------- */
+/* .shell no tiene fondo propio: detrás va la escena viva (#vida, fondo.js). El riel y la barra están en cascara-riel.css. */
+.shell { position: relative; display: flex; flex-direction: column; overflow: hidden; width: 100%; height: 100%; margin: 0 auto; z-index: var(--z-contenido); }
+@media (min-width: 820px) {
+  .shell { max-width: none; flex-direction: row; border-inline: none; }
+  /* el riel flota a la izquierda (adentro de .app, sacado del flujo): .app le deja el lugar + el aire de los costados */
+  .app { min-width: 0; padding-left: calc(var(--riel-ancho, 260px) + var(--riel-gap) * 2); transition: padding-left var(--d-3) var(--c-ida-vuelta); }
+  .app.lado-mini { padding-left: calc(56px + var(--riel-gap) * 2); }
+}

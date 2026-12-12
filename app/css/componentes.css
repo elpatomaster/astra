@@ -1,0 +1,21 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
+  background: var(--raised); color: var(--fg); font-weight: 500;
+  transition: background .2s, transform .2s var(--ease), opacity .2s;
+}
+.btn:hover { background: var(--raised-hover); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.ghost { background: var(--surface); color: var(--dim); }
+.btn.ghost:hover { background: var(--raised); color: var(--fg); }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.danger { background: var(--surface); color: var(--bad); }
+.btn.danger:hover { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.btn.danger.armed { background: var(--bad); color: var(--sobre-relleno); }
+.btn.confirmar { background: var(--surface); color: var(--fg); }
+.btn.confirmar:hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.btn.confirmar.armed { background: var(--accent); color: var(--on-accent); }
+.btn.block { width: 100%; }
+.btn[disabled] { opacity: .45; pointer-events: none; }

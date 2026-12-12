@@ -1,0 +1,119 @@
+/* Piezas comunes (Fase 1.4). Solo tokens (tokens.css). Copia de muestrario/css/componentes.css SIN composer, toast, hoja, popover, acciones, rueda ni markdown
+   (la app ya los tiene o los migra en Fase 3). Chips con prefijo cv- porque app.css ya define .chip/.chips. */
+/* ---------- vidrio: borde fino claro arriba, nada de cajas gruesas ---------- */
+.vidrio {
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--vidrio-linea);
+  box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1);
+}
+@supports not (backdrop-filter: blur(1px)) { .vidrio { background: var(--vidrio-sol); } }
+
+/* ---------- botones ---------- */
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--tap); padding: 0 var(--e-5); border-radius: var(--r-full); font-size: var(--t-m); font-weight: 500; line-height: 1; white-space: nowrap; color: var(--texto); border: 1px solid transparent;
+  transition: background var(--d-1) var(--c-salida), border-color var(--d-1) var(--c-salida), transform var(--d-1) var(--c-salida), opacity var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida); }
+.bt[hidden] { display: none; }
+.bt:hover:not(:disabled) { background: var(--hover); }
+.bt:active:not(:disabled) { transform: scale(.97); background: var(--presion); }
+.bt:disabled { opacity: .4; }
+.bt-primario { background: var(--acento); color: var(--sobre-acento); box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1); }
+.bt-primario:hover:not(:disabled) { background: color-mix(in oklab, var(--acento) 88%, var(--luz)); }
+.bt-primario:active:not(:disabled) { background: color-mix(in oklab, var(--acento) 86%, var(--fondo)); }
+.bt-vidrio { background: color-mix(in oklab, var(--tinta) 7%, transparent); border-color: var(--vidrio-linea); }
+.bt-vidrio:hover:not(:disabled) { background: color-mix(in oklab, var(--tinta) 12%, transparent); }
+.bt-grande { min-height: 52px; padding: 0 var(--e-6); font-size: var(--t-l); }
+.bt-icono { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--r-full); color: var(--texto-2); flex: none; transition: background var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida), transform var(--d-1) var(--c-salida); }
+.bt-icono:hover:not(:disabled) { background: var(--hover); color: var(--texto); }
+.bt-icono:active:not(:disabled) { transform: scale(.94); background: var(--presion); }
+.bt-borde { border: 1px solid var(--vidrio-linea); }
+.bt-enviar { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: var(--r-full); flex: none; background: var(--acento); color: var(--sobre-acento);
+  transition: background var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida), transform var(--d-1) var(--c-salida), opacity var(--d-2) var(--c-salida); }
+.bt-enviar:active:not(:disabled) { transform: scale(.94); }
+.bt-enviar:disabled { background: var(--hover); color: var(--texto-3); }
+.enlace { min-height: var(--tap); padding: 0 var(--e-3); color: var(--texto-2); font-size: var(--t-s); border-radius: var(--r-full); transition: color var(--d-1) var(--c-salida); }
+.enlace:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--linea-fuerte); }
+
+/* ---------- chips (36 px visibles, 44 de área táctil) ---------- */
+.cv-chips { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.cv-chips-fila { flex-wrap: nowrap; overflow-x: auto; min-width: 0; flex: 1; scrollbar-width: none; padding: var(--e-1) 0; margin: calc(var(--e-1) * -1) 0; }
+.cv-chip { position: relative; display: inline-flex; align-items: center; gap: var(--e-2); height: 36px; padding: 0 var(--e-4); border-radius: var(--r-full); font-size: var(--t-s); font-weight: 450; color: var(--texto-2); white-space: nowrap; flex: none;
+  background: color-mix(in oklab, var(--fondo) 52%, transparent); border: 1px solid var(--vidrio-linea);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4); backdrop-filter: blur(var(--blur)) saturate(1.4);
+  transition: background var(--d-1) var(--c-salida), color var(--d-1) var(--c-salida), border-color var(--d-1) var(--c-salida), transform var(--d-1) var(--c-salida); }
+.cv-chip::after { content: ""; position: absolute; inset: -4px 0; }
+.cv-chip:hover { background: color-mix(in oklab, var(--tinta) 14%, color-mix(in oklab, var(--fondo) 52%, transparent)); color: var(--texto); }
+@supports not (backdrop-filter: blur(1px)) { .cv-chip { background: var(--vidrio-sol); } }
+.cv-chip:active { transform: scale(.97); }
+.cv-chip[aria-pressed="true"], .cv-chip[aria-checked="true"] { background: var(--acento-suave); border-color: color-mix(in oklab, var(--acento) 50%, transparent); color: var(--texto); }
+.cv-chip-menu { padding-right: var(--e-3); }
+.cv-chip-flecha { opacity: .6; transform: rotate(90deg); transition: transform var(--d-2) var(--c-salida); }
+.cv-chip-menu[aria-expanded="true"] .cv-chip-flecha { transform: rotate(-90deg); }
+
+.cv-chip .i-s { width: 16px; height: 16px; }
+
+/* ---------- puntos de estado ---------- */
+.puntos { display: inline-flex; gap: 4px; align-items: center; }
+.punto-vivo { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--acento); animation: latir calc(var(--d-5) * 1.4) var(--c-ida-vuelta) infinite; animation-delay: calc(var(--i) * var(--cascada) * 3); }
+@keyframes latir { 0%, 100% { transform: scale(.6); opacity: .45; } 45% { transform: scale(1); opacity: 1; } }
+
+/* ---------- anillo (cuenta regresiva / contexto) ---------- */
+.anillo { position: relative; width: 56px; height: 56px; flex: none; }
+.anillo-svg { width: 100%; height: 100%; }
+.anillo-pista { fill: none; stroke: var(--linea); stroke-width: 4; }
+.anillo-arco { fill: none; stroke: var(--acento); stroke-width: 4; stroke-linecap: round; }
+.anillo-centro { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--t-m); font-weight: 600; }
+.anillo-s { width: 40px; height: 40px; }
+.anillo-s .anillo-centro { font-size: var(--t-xs); }
+
+/* ---------- insignia ---------- */
+.ins, .anillo-centro { font-variant-numeric: tabular-nums; }
+.ins { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-full); background: var(--acento); color: var(--sobre-acento); font-size: var(--t-micro); font-weight: 650; line-height: 1; flex: none; }
+
+/* ---------- interruptor (resorte) ---------- */
+.int { display: inline-grid; place-items: center; width: 56px; height: var(--tap); flex: none; }
+.int-riel { position: relative; display: block; width: 46px; height: 28px; border-radius: var(--r-full); background: var(--linea-fuerte); transition: background var(--d-2) var(--c-salida); }
+.int-perilla { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: var(--r-full); background: var(--texto); box-shadow: var(--sombra-1); translate: 0 0; transition: translate var(--d-3) var(--c-resorte); }
+.int[aria-checked="true"] .int-riel { background: var(--acento); }
+.int[aria-checked="true"] .int-perilla { translate: 18px 0; background: var(--sobre-acento); }
+
+/* ---------- estado-vista: UN componente para vacío / cargando / error / sin conexión ---------- */
+.ev { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e-5); max-width: 420px; padding: var(--e-6) var(--e-4); }
+.ev-orbe { display: grid; place-items: center; transition: opacity var(--d-3) var(--c-salida), filter var(--d-3) var(--c-salida); }
+.ev-cuerpo { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); }
+.ev-titulo { font-family: var(--serif); font-weight: 400; letter-spacing: var(--tracking-voz); line-height: 1.04; font-size: var(--t-2xl); }
+.ev-texto { color: var(--texto-2); font-size: var(--t-m); max-width: 36ch; }
+.ev[data-tipo="error"] .ev-orbe .jv-orbe { --o-claro: color-mix(in oklab, var(--mal) 45%, white); --o-base: var(--mal); --o-medio: color-mix(in oklab, var(--mal) 72%, black); --o-oscuro: color-mix(in oklab, var(--mal) 48%, black); --o-hondo: color-mix(in oklab, var(--mal) 28%, black); }
+.ev[data-tipo="offline"] .ev-orbe { filter: grayscale(1); opacity: .55; }
+
+/* ---------- esqueleto con la forma del contenido ---------- */
+.esq { display: flex; gap: var(--e-3); padding: var(--e-3) 0; }
+.esq-b { position: relative; display: block; overflow: hidden; border-radius: var(--r-s); background: color-mix(in oklab, var(--tinta) 9%, transparent); }
+.esq-b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--tinta) 12%, transparent), transparent); transform: translateX(-100%); animation: barrido calc(var(--d-5) * 1.6) var(--c-ida-vuelta) infinite; }
+@keyframes barrido { to { transform: translateX(100%); } }
+.esq-avatar { width: 28px; height: 28px; border-radius: var(--r-full); flex: none; }
+.esq-lineas { flex: 1; display: flex; flex-direction: column; gap: var(--e-2); }
+.esq-l1 { height: 12px; width: 92%; } .esq-l2 { height: 12px; width: 78%; } .esq-l3 { height: 12px; width: 54%; } .esq-l4 { height: 14px; width: 40%; } .esq-l5 { height: 22px; width: 70%; }
+.esq-tj { flex-direction: column; padding: var(--e-4); border-radius: var(--r-l); border: 1px solid var(--vidrio-linea); margin-top: var(--e-2); }
+
+/* ---------- orbe: tamaños por clase (el CSS manda; nunca `tam`). Las reglas base de .jv-orbe siguen en app.css ---------- */
+.jv-orbe.orbe-g { width: var(--orbe-g); height: var(--orbe-g); }
+.jv-orbe.orbe-m { width: var(--orbe-m); height: var(--orbe-m); }
+.jv-orbe.orbe-s { width: var(--orbe-s); height: var(--orbe-s); }
+.jv-orbe.orbe-xs { width: var(--orbe-xs); height: var(--orbe-xs); }
+.jv-orbe.orbe-mini { width: var(--orbe-mini); height: var(--orbe-mini); }
+
+@media (prefers-reduced-motion: reduce) {
+  .punto-vivo, .esq-b::after { animation: none; }
+}
+
+/* ---------- Fase 5c: accesibilidad (área táctil >= 44 px en celu; el área, no el tamaño visual) ---------- */
+.local-badge { position: relative; }
+.local-badge::after { content: ""; position: absolute; inset: -13px -6px; }
+@media (max-width: 819px) {
+  .btn.small, .seg { min-height: var(--tap); min-width: var(--tap); }
+  .composer .icon-btn, .composer .dict-btn { width: var(--tap); height: var(--tap); }
+  .composer textarea { min-height: var(--tap); padding-block: 11px; }
+  .send { width: var(--tap); height: var(--tap); margin: 0; }
+  .cd-fondo.cd-ir-fondo { width: var(--tap); height: var(--tap); }
+  #proy-mas { position: absolute; width: var(--tap); height: var(--tap); right: 8px; }
+}

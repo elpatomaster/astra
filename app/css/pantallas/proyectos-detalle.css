@@ -1,0 +1,79 @@
+/* Proyectos: el "+" va a la derecha DENTRO de la fila (como la fila Projects de la guía); un button dentro de otro no es HTML válido */
+.nav-proy { position: relative; }
+#proy-mas { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--dim); font-size: 18px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+#proy-mas:hover, #proy-mas:focus-visible { background: var(--raised); color: var(--fg); }
+
+
+/* Proyectos: detalle */
+.proy-volver{display:inline-flex;align-items:center;min-height:36px;padding:0 8px 0 4px;margin:12px 0 -8px -4px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:14px;cursor:pointer}
+.proy-volver:hover{color:var(--fg)}
+.proy-ruta{margin:0;font:13px/18px ui-monospace,monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proy-nueva-ses{width:100%;min-height:48px;margin:16px 0 4px;border-radius:14px;font-size:16px}
+.proy-sec{margin-top:24px}
+.proy-sec h2{margin:0 0 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.proy-ses{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.proy-ses+.proy-ses{margin-top:8px}
+.proy-ses-cuerpo{display:flex;flex-direction:column;min-width:0}
+.proy-ses .i{width:16px;height:16px;color:var(--faint)}
+.proy-punto{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.proy-ses.viva .proy-punto{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.proy-ses-tit{font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proy-ses-meta{font-size:12px;color:var(--dim)}
+.proy-vivo{color:var(--accent)}
+.proy-peligro{margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.proy-peligro .btn{margin-top:8px}
+.rec-item{position:relative;min-width:0;margin-top:8px;padding:10px 44px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.rec-item:first-child{margin-top:0}
+.rec-titulo{display:block;width:100%;min-width:0;font:inherit;font-size:14px;line-height:20px;color:var(--fg);background:none;border:0;padding:0;text-align:left;cursor:pointer;word-break:break-word;overflow-wrap:anywhere}
+.rec-titulo.rec-link{color:var(--accent);text-decoration:none}
+.rec-titulo.rec-link:hover{text-decoration:underline}
+.rec-borrar{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--dim);cursor:pointer;font-size:12px}
+.rec-borrar:hover{color:var(--bad);border-color:var(--bad)}
+.rec-borrar.armado{color:var(--bad);border-color:var(--bad)}
+.rec-img{max-width:100%;max-height:120px;border-radius:8px;display:block;margin:0 0 8px}
+.rec-texto-ver{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/18px ui-monospace,monospace;color:var(--fg);background:var(--raised);padding:10px 12px;border-radius:8px;max-width:100%;overflow-x:auto}
+.rec-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.rec-acciones .btn,.rec-acciones label{min-height:44px}
+.rec-form{display:grid;gap:10px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.rec-form .fila{display:grid;gap:6px}
+.rec-form .pie{display:flex;justify-content:flex-end}
+.rec-form textarea{min-height:96px;resize:vertical}
+#rec-err{margin:0;color:var(--bad);font-size:13px}
+@media (hover:hover){.proy-ses:hover{border-color:var(--accent)}}
+@media (min-width:900px){.proy-det{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.proy-nueva-ses{width:auto;padding:0 24px}.proy-peligro{margin-top:0;border-top:0;padding-top:0}}
+
+/* Proyectos: interacciones */
+.proy-tarjeta,.proy-ses,.proy-orbe,.proy-nueva-ses,.proy-quitar,.proy-chip,#proy-crear,.rec-borrar{transition:transform .22s cubic-bezier(.34,1.56,.64,1),border-color .15s,background .15s}
+.proy-tarjeta.pulsa,.proy-ses.pulsa,.proy-orbe.pulsa,.proy-nueva-ses.pulsa,.proy-quitar.pulsa,.proy-chip.pulsa,#proy-crear.pulsa,.rec-borrar.pulsa{transform:scale(.97);transition:transform .08s ease-out}
+.proy-tarjeta.nueva{animation:proy-llega .7s cubic-bezier(.34,1.56,.64,1) both,proy-anillo .9s ease-out .15s both}
+.proy-orbe.alerta .jv-orbe{--o-claro:color-mix(in srgb,var(--bad) 40%,var(--blanco));--o-base:var(--bad);--o-medio:color-mix(in srgb,var(--bad) 75%,var(--negro));--o-oscuro:color-mix(in srgb,var(--bad) 55%,var(--negro));--o-hondo:color-mix(in srgb,var(--bad) 35%,var(--negro));--o-sombra:color-mix(in srgb,var(--bad) 20%,var(--negro))}
+.proy-quitar{position:relative;overflow:hidden}
+.proy-quitar.armado::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--bad);transform-origin:left;animation:proy-mecha 3s linear forwards}
+.proy-ses.viva .proy-punto{animation:proy-vivo 2s ease-in-out infinite}
+@keyframes proy-llega{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes proy-anillo{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}to{box-shadow:0 0 0 10px transparent}}
+@keyframes proy-mecha{to{transform:scaleX(0)}}
+@keyframes proy-vivo{50%{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){.proy-tarjeta,.proy-ses,.proy-orbe,.proy-nueva-ses,.proy-quitar,.proy-chip,#proy-crear{transition:none}.proy-tarjeta.pulsa,.proy-ses.pulsa,.proy-orbe.pulsa,.proy-nueva-ses.pulsa,.proy-quitar.pulsa,.proy-chip.pulsa,#proy-crear.pulsa{transform:none;opacity:.85}.proy-tarjeta.nueva{animation:none}.proy-ses.viva .proy-punto{animation:none}}
+
+/* ===== Fase 3E: detalle de proyecto en el lenguaje del muestrario ===== */
+.proy-det > .proy-estado, .proy-det > .proy-esq { grid-column: 1 / -1; }
+.proy-volver { min-height: var(--tap); color: var(--texto-2); border-radius: var(--r-full); }
+.proy-volver:hover { color: var(--texto); }
+.proy-ruta { color: var(--texto-3); font-family: var(--mono); }
+.proy-nueva-ses { border-radius: var(--r-full); min-height: 52px; }
+.proy-sec h2 { font-size: var(--t-micro); font-weight: 500; letter-spacing: .08em; color: var(--texto-3); }
+.proy-ses, .rec-item, .rec-form {
+  background: var(--vidrio); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5); backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border: 1px solid var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba), var(--sombra-1); border-radius: var(--r-l); }
+@supports not (backdrop-filter: blur(1px)) { .proy-ses, .rec-item, .rec-form { background: var(--vidrio-sol); } }
+.proy-ses { min-height: 60px; }
+@media (hover: hover) { .proy-ses:hover { border-color: color-mix(in oklab, var(--tinta) 30%, transparent); } }
+.proy-ses-meta { color: var(--texto-3); }
+.proy-ses.viva .proy-punto { background: var(--acento); }
+.rec-titulo.rec-link { color: var(--acento-t); }
+.rec-borrar { border-radius: var(--r-full); border-color: var(--vidrio-linea); color: var(--texto-3); }
+.rec-borrar:hover, .rec-borrar.armado { color: var(--mal); border-color: var(--mal); }
+.rec-texto-ver { background: var(--codigo-fondo, color-mix(in oklab, var(--fondo) 70%, transparent)); font-family: var(--mono); }
+#rec-err { color: var(--mal); }
+.proy-peligro { border-top-color: var(--vidrio-linea); }

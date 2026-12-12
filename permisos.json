@@ -1,0 +1,23 @@
+{
+  "reglas": [
+    {"tool": "powershell", "tipo": "lectura", "efecto": "allow", "motivo": "solo lectura"},
+    {"tool": "powershell", "tipo": "borra", "efecto": "ask", "motivo": "borra archivos"},
+    {"tool": "powershell", "tipo": "apaga", "efecto": "ask", "motivo": "apaga o reinicia la PC"},
+    {"tool": "powershell", "tipo": "no_lectura", "efecto": "ask", "motivo": "puede cambiar algo en la PC"},
+    {"tool": "actuar_app", "tipo": "riesgoso", "efecto": "ask", "motivo": "clic o texto que puede borrar, enviar o pagar"},
+    {"tool": "borrar_prueba", "efecto": "ask", "motivo": "borra una prueba"},
+    {"tool": "olvidar", "efecto": "ask", "motivo": "borra memoria"},
+    {"tool": "skill_olvidar", "efecto": "ask", "motivo": "borra una skill"},
+    {"tool": "pedido_cerrar", "efecto": "ask", "motivo": "descuenta stock"},
+    {"tool": "fichas_borrar", "efecto": "ask", "motivo": "borra piezas, fichas o pedidos"},
+    {"tool": "cancelar", "efecto": "ask", "motivo": "corta un encargo en curso"},
+    {"tool": "programada_borrar", "efecto": "ask", "motivo": "borra una tarea programada y su historial"}
+  ],
+  "protegidos": [
+    "(?i)\\.env(?:$|[\\s\\\\/\"'.:])",
+    "(?i)/etc/asistente\\.env",
+    "(?i)id_rsa",
+    "(?i)\\.ssh(?:[\\\\/]|$)",
+    "(?i)\\.pem(?:$|[\\s\\\\/\"'.:])"
+  ]
+}

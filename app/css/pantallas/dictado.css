@@ -1,0 +1,34 @@
+/* ---------- Dictado (app/dictado.js) ---------- */
+.dict-btn { flex: none; color: var(--dim); transition: color .15s, background .15s, transform .15s var(--ease); }
+.composer .dict-btn { width: 40px; height: 40px; }
+.dict-btn:active { transform: scale(.9); }
+.dict-btn.grabando { color: var(--on-accent); background: var(--bad); box-shadow: 0 0 0 calc(var(--nivel, 0) * 10px) color-mix(in srgb, var(--bad) 28%, transparent); transition: box-shadow .08s linear, background .15s; }
+.dict-btn.grabando:hover { background: color-mix(in srgb, var(--bad) 85%, var(--fg)); }
+.composer.dictando textarea, .composer.dictando > .icon-btn:not(.dict-btn):not(.dict-x) { display: none; }
+.composer.dictando { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.composer.dictando .send { visibility: hidden; }   /* sin moverse: el micrófono no se corre bajo el dedo */
+.composer.transcribiendo { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.composer.transcribiendo .dict-btn { opacity: .5; pointer-events: none; }
+.dict-barra { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; animation: dict-entra .2s var(--ease); }
+@keyframes dict-entra { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+.dict-x { width: 36px; height: 36px; flex: none; color: var(--dim); }
+.dict-x .i { width: 18px; height: 18px; }
+.dict-punto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); animation: dict-late 1.2s ease-in-out infinite; }
+.transcribiendo .dict-punto { background: var(--accent); }
+@keyframes dict-late { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.dict-onda { flex: 1; min-width: 0; height: 28px; color: var(--fg); }
+.dict-barra.con-previa .dict-onda { flex: none; width: 52px; }
+.dict-barra.con-previa .dict-vivo { font-style: italic; }
+/* Hablar en vivo (conversa.js): botón y subtítulos mientras se conversa */
+.conv-btn { color: var(--dim); }
+.conv-btn.activo { color: var(--accent); animation: dict-late 1.6s ease-in-out infinite; }
+.conv-sub { margin: 0 12px 6px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--blanco) 6%, transparent); color: var(--dim);
+  font-size: 14px; font-style: italic; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow-y: auto; animation: dict-entra .2s var(--ease); }
+.conv-sub.dicho { color: var(--fg); font-style: normal; }
+.conv-nivel { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 22px; margin: 0 12px 6px; }
+.conv-nivel-barra { width: 4px; height: 4px; border-radius: 2px; background: var(--accent); transition: height .08s linear; }
+@media (prefers-reduced-motion: reduce) { .conv-btn.activo { animation: none; } .conv-sub { animation: none; } }
+.dict-vivo { flex: 1; min-width: 0; max-height: 40vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; direction: ltr; color: var(--dim); font-size: 14px; }
+.dict-pensando { background: linear-gradient(90deg, var(--dim) 0%, var(--fg) 50%, var(--dim) 100%); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 1.4s linear infinite; }
+.dict-reloj { flex: none; min-width: 34px; color: var(--dim); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }

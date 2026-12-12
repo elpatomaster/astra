@@ -1,0 +1,41 @@
+/* Astra hablando: el orbe de la barra (su cara), las barras del play y la burbuja que brilla con la voz (--nivel, 0 a 1) */
+.orbe-bar { flex: none; width: 20px; height: 20px; margin: 0 2px; }
+.orbe-bar .jv-orbe { width: 100%; height: 100%; }
+/* Buen día: el orbe grande con el subtítulo de lo que suena y, al lado, las noticias citadas (la que se nombra se marca).
+   PC: dos columnas (el orbe fijo a la izquierda, las noticias en grilla); celu: una. Marco, estados y tarjetas: listas.css. */
+.bd { display: grid; gap: var(--e-5); width: 100%; }
+.bd-hero { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); padding: var(--e-5) var(--e-5) var(--e-6); text-align: center; border-radius: var(--r-l);
+  background: color-mix(in oklab, var(--fondo) 84%, transparent); border: 1px solid var(--vidrio-linea); box-shadow: inset 0 1px 0 var(--vidrio-arriba); }
+.jv-orbe.bd-orbe { width: 96px; height: 96px; margin: var(--e-4) 0 var(--e-2); }
+.bd-sub { min-height: 4.4em; margin: 0; padding: 0 var(--e-1); text-align: center; font-size: var(--t-l); line-height: 1.45; text-wrap: balance; }
+.bd-sub.quieto { color: var(--texto-3); font-size: var(--t-m); }
+.bd-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-2); }
+.bd-cards { display: grid; gap: var(--e-3); width: 100%; min-width: 0; }
+.bd-card { display: flex; gap: var(--e-3); align-items: center; padding: var(--e-2); min-height: var(--tap); border: 1px solid var(--vidrio-linea); border-radius: var(--r-l);
+  background: color-mix(in oklab, var(--fondo) 84%, transparent); box-shadow: inset 0 1px 0 var(--vidrio-arriba); color: var(--texto); text-decoration: none;
+  transition: border-color var(--d-2) var(--c-salida), background var(--d-2) var(--c-salida); }
+.bd-card:hover { background: var(--hover); }
+.bd-card img, .bd-sin-foto { flex: none; width: 84px; height: 64px; border-radius: var(--r-m); object-fit: cover; background: color-mix(in oklab, var(--tinta) 8%, transparent);
+  display: grid; place-items: center; color: var(--texto-3); }
+.bd-card-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--t-m); line-height: 1.3; }
+.bd-card-t small { color: var(--texto-3); font-size: var(--t-xs); }
+.bd-card.activa { border-color: var(--acento); background: var(--acento-suave); }
+@media (min-width: 900px) {
+  .bd { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; }
+  .bd-hero { position: sticky; top: var(--e-2); }
+  .bd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.msg.hablando > .burbuja { border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: 0 0 calc(var(--nivel, 0) * 26px) calc(var(--nivel, 0) * 3px) color-mix(in srgb, var(--accent) 35%, transparent); }
+.barras { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.barras i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform: scaleY(.35); animation: barra .9s ease-in-out infinite; }
+.barras i:nth-child(2) { animation-delay: -.3s; }
+.barras i:nth-child(3) { animation-delay: -.6s; }
+.acc-btn.cargando .barras i { opacity: .55; animation-duration: 1.8s; }
+@keyframes barra { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
+/* Buen día (también celu y de día): las curvas del horizonte no cruzan el título ni se leen a través de las tarjetas */
+#v-buendia .lt-cab-t { position: relative; z-index: 0; text-shadow: 0 0 18px var(--fondo), 0 0 6px var(--fondo); }
+#v-buendia .lt-cab-t::before { content: ""; position: absolute; z-index: -1; inset: -18px -24px; pointer-events: none;
+  background: radial-gradient(ellipse 60% 60% at 40% 50%, color-mix(in oklab, var(--fondo) 94%, transparent) 0, color-mix(in oklab, var(--fondo) 80%, transparent) 55%, transparent 100%); }
+[data-luz="dia"] .bd-card, [data-luz="dia"] .bd-hero { background: color-mix(in oklab, var(--fondo) 90%, transparent); }

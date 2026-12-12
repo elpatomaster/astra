@@ -1,0 +1,153 @@
+/* Tokens de Astra, en tres capas. Regla: un componente SOLO usa la capa 2 (significado). La capa 1 (crudos) la tocan
+   los temas; nadie más. Cambiar toda la app de carácter es cambiar cuatro colores por tema: --fondo, --tinta, --luz, --acento.
+   Todo lo demás (superficies, líneas, textos) se deriva de esos cuatro con color-mix, así ningún tema queda a medias. */
+
+/* Los cinco colores de cada tema están registrados como <color>: así el cambio de luz (luz.js) los interpola y TODO lo derivado
+   (superficies, líneas, textos: color-mix sobre ellos) se funde solo, sin tocar el DOM. La transición solo existe mientras
+   html.luz-cambia está puesta (~1 s): en la carga y al editar un tema no anima nada. */
+@property --fondo { syntax: "<color>"; inherits: true; initial-value: #111735; }
+@property --tinta { syntax: "<color>"; inherits: true; initial-value: #efe7d4; }
+@property --luz { syntax: "<color>"; inherits: true; initial-value: #f6dfae; }
+@property --acento { syntax: "<color>"; inherits: true; initial-value: #9db4ff; }
+@property --sobre-acento { syntax: "<color>"; inherits: true; initial-value: #0d1330; }
+@property --ok { syntax: "<color>"; inherits: true; initial-value: #7fcf98; }
+@property --aviso { syntax: "<color>"; inherits: true; initial-value: #f0bd6a; }
+@property --mal { syntax: "<color>"; inherits: true; initial-value: #f08b7c; }
+html.luz-cambia { transition: --fondo 1s var(--c-ida-vuelta), --tinta 1s var(--c-ida-vuelta), --luz 1s var(--c-ida-vuelta), --acento 1s var(--c-ida-vuelta), --sobre-acento 1s var(--c-ida-vuelta), --ok 1s var(--c-ida-vuelta), --aviso 1s var(--c-ida-vuelta), --mal 1s var(--c-ida-vuelta); }
+@media (prefers-reduced-motion: reduce) {   /* fundido simple y corto: nada de animar la escena */
+  html.luz-cambia { transition-duration: .35s; }
+}
+
+/* ---------- capa 1: temas (cuatro colores cada uno, en hex porque el canvas de Vida los lee) ---------- */
+:root, [data-tema="horizonte"] {
+  --fondo: #111735; --tinta: #efe7d4; --luz: #f6dfae; --acento: #9db4ff; --sobre-acento: #0d1330;
+  color-scheme: dark;
+}
+[data-tema="horizonte"][data-luz="dia"] {
+  --fondo: #efe6d0; --tinta: #14226b; --luz: #fff8e6; --acento: #2743c4; --sobre-acento: #fbf6e8;
+  color-scheme: light;
+}
+[data-tema="senal"] {
+  --fondo: #090b10; --tinta: #c9d3e3; --luz: #5b86ff; --acento: #5b86ff; --sobre-acento: #05070c;
+  color-scheme: dark;
+}
+[data-tema="senal"][data-luz="dia"] {
+  --fondo: #f3f5fa; --tinta: #0b1440; --luz: #4d7dff; --acento: #3565f0; --sobre-acento: #ffffff;
+  color-scheme: light;
+}
+[data-tema="bruma"] {
+  --fondo: #171d21; --tinta: #e3e9e6; --luz: #a9c8e6; --acento: #ff9d5c; --sobre-acento: #1a1009;
+  color-scheme: dark;
+}
+[data-tema="bruma"][data-luz="dia"] {
+  --fondo: #ebe4dc; --tinta: #1c282e; --luz: #ffffff; --acento: #bd4f14; --sobre-acento: #ffffff;
+  color-scheme: light;
+}
+
+/* ---------- capa 2: significado (esto es lo que usan los componentes) ---------- */
+:root {
+  /* superficies: cada paso se acerca a la tinta; nunca dos iguales anidadas */
+  --sup-1: color-mix(in oklab, var(--fondo) 95%, var(--tinta));
+  --sup-2: color-mix(in oklab, var(--fondo) 90%, var(--tinta));
+  --sup-3: color-mix(in oklab, var(--fondo) 84%, var(--tinta));
+  --linea: color-mix(in oklab, var(--fondo) 82%, var(--tinta));
+  --linea-fuerte: color-mix(in oklab, var(--fondo) 66%, var(--tinta));
+  --vidrio: color-mix(in oklab, var(--fondo) 62%, transparent);          /* tarjetas sobre una escena: con backdrop-filter */
+  --vidrio-linea: color-mix(in oklab, var(--tinta) 16%, transparent);
+  --texto: var(--tinta);
+  --texto-2: color-mix(in oklab, var(--tinta) 84%, var(--fondo));   /* >= 7:1 */
+  --texto-3: color-mix(in oklab, var(--tinta) 75%, var(--fondo));   /* >= 4.5:1 sobre fondo y vidrio (medido) */
+  --acento-suave: color-mix(in oklab, var(--acento) 16%, transparent);
+  --acento-t: var(--acento);
+  --ok: #7fcf98; --aviso: #f0bd6a; --mal: #f08b7c;
+
+  /* la escena viva lee estos cuatro */
+  --vida-fondo: var(--fondo); --vida-tinta: var(--tinta); --vida-luz: var(--luz); --vida-acento: var(--acento);
+  /* el orbe se tiñe del acento del tema */
+  --o-claro: color-mix(in oklab, var(--acento) 45%, white); --o-base: var(--acento);
+  --o-medio: color-mix(in oklab, var(--acento) 72%, black); --o-oscuro: color-mix(in oklab, var(--acento) 48%, black);
+  --o-hondo: color-mix(in oklab, var(--acento) 28%, black); --o-sombra: #000;
+
+  /* tipografía: tres voces. sans = interfaz; serif = lo que dice Astra en grande (saludo, vacíos); mono = código */
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --t-xs: 12px; --t-s: 13.5px; --t-m: 15px; --t-l: 17px; --t-xl: 22px; --t-2xl: 30px;
+  --t-voz: clamp(34px, 5.2vw, 60px);        /* la frase de bienvenida */
+
+  /* espacio (base 4), radios, sombras */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 72px;
+  --r-s: 8px; --r-m: 14px; --r-l: 22px; --r-xl: 30px; --r-full: 999px;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / .18), 0 4px 14px rgb(0 0 0 / .14);
+  --sombra-2: 0 2px 6px rgb(0 0 0 / .2), 0 18px 48px rgb(0 0 0 / .28);
+
+  /* movimiento: cinco duraciones y cuatro curvas. Nada en la app usa un número suelto. */
+  --d-1: 110ms;   /* respuesta al toque: color, presión */
+  --d-2: 190ms;   /* aparecer/desaparecer algo chico: popover, chip */
+  --d-3: 320ms;   /* mover algo: hoja, cajón, cambio de vista */
+  --d-4: 560ms;   /* entrar en escena: tarjetas en cascada, mensaje nuevo */
+  --d-5: 1100ms;  /* llegada: la bienvenida, una sola vez por sesión */
+  --c-salida: cubic-bezier(.22, 1, .36, 1);           /* lo que entra: rápido y frena */
+  --c-entrada: cubic-bezier(.5, 0, .75, 0);           /* lo que se va */
+  --c-ida-vuelta: cubic-bezier(.65, 0, .35, 1);       /* lo que se mueve de A a B */
+  --c-resorte: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1 27.9%, 1.053 32.5%, 1.008 38.6%, .993 41.9%, .986 47.2%, .998 60.5%, 1.001 71.3%, 1);   /* un rebote chico y vivo: solo para cosas que el dedo acaba de soltar */
+  --cascada: 55ms;                                     /* retardo entre hermanos que entran juntos */
+
+  --z-escena: 0; --z-contenido: 1; --z-barra: 20; --z-cajon: 30; --z-hoja: 40; --z-paleta: 50; --z-senales: 60; --z-aviso: 70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-1: 1ms; --d-2: 1ms; --d-3: 1ms; --d-4: 1ms; --d-5: 1ms; --cascada: 0ms; }
+}
+
+/* ---------- capa 2b: agregados del muestrario (layout, vidrio, tinta de código) ---------- */
+:root {
+  --tap: 44px;                                   /* área táctil mínima */
+  --riel-w: 264px; --riel-gap: 12px; --nav-h: 64px; --nav-gap: 12px; --col: 880px; --col-chat: 760px;
+  --orbe-g: 168px; --orbe-m: 64px; --orbe-s: 36px; --orbe-xs: 28px; --orbe-mini: 16px;
+  --blur: 22px; --blur-fuerte: 34px;
+  --vidrio-arriba: color-mix(in oklab, var(--tinta) 22%, transparent);   /* el brillo de 1 px del borde superior */
+  --vidrio-sol: color-mix(in oklab, var(--fondo) 94%, var(--tinta));     /* fallback sin backdrop-filter */
+  --velo: color-mix(in oklab, var(--fondo) 70%, transparent);
+  --velo-fuerte: color-mix(in oklab, var(--fondo) 82%, transparent);
+  --hover: color-mix(in oklab, var(--tinta) 7%, transparent);
+  --presion: color-mix(in oklab, var(--tinta) 12%, transparent);
+  --mas-ok: color-mix(in oklab, var(--ok) 14%, transparent);
+  --mas-mal: color-mix(in oklab, var(--mal) 14%, transparent);
+  --mas-aviso: color-mix(in oklab, var(--aviso) 16%, transparent);
+  --foco-anillo: color-mix(in oklab, var(--acento) 70%, transparent);
+  --t-micro: 11px; --t-voz-2: clamp(24px, 3vw, 34px); --t-titulo: clamp(40px, 6vw, 76px);
+  --tracking-voz: -.02em;
+  /* tinta de código (resaltado simple) */
+  --tk-clave: var(--acento-t); --tk-cadena: var(--ok); --tk-nota: var(--texto-3); --tk-numero: var(--aviso); --tk-funcion: color-mix(in oklab, var(--luz) 60%, var(--tinta));
+}
+[data-luz="dia"] { --texto-2: color-mix(in oklab, var(--tinta) 88%, var(--fondo)); --texto-3: color-mix(in oklab, var(--tinta) 86%, var(--fondo)); --acento-t: color-mix(in oklab, var(--acento) 78%, var(--tinta)); --tk-funcion: color-mix(in oklab, var(--acento) 55%, var(--tinta)); --vidrio: color-mix(in oklab, var(--fondo) 58%, transparent); --vidrio-arriba: color-mix(in oklab, var(--luz) 90%, transparent); --ok: #135532; --aviso: #6e4102; --mal: #8f2f22; --sombra-1: 0 1px 2px rgb(40 30 10 / .08), 0 4px 14px rgb(40 30 10 / .08); --sombra-2: 0 2px 6px rgb(40 30 10 / .1), 0 18px 48px rgb(40 30 10 / .16); }
+
+/* ---------- origen de los agentes (bolitas del orbe): derivados del acento y la tinta del tema, cuatro tonos distintos ---------- */
+:root {
+  --origen-claude: oklch(from var(--acento) clamp(.62, l, .8) max(c, .13) calc(h + 150));
+  --origen-gemini: oklch(from var(--acento) clamp(.62, l, .8) max(c, .13) calc(h + 70));
+  --origen-equipo: oklch(from var(--acento) clamp(.62, l, .8) max(c, .13) calc(h + 250));
+  --origen-opencode: color-mix(in oklab, var(--tinta) 78%, var(--acento));
+  --origen-astra: var(--acento);
+}
+
+/* ---------- alias de compatibilidad (Fase 1.1): los nombres viejos de la app son API (mapa.js y la terminal los leen con
+   getComputedStyle). Las pantallas viejas siguen usándolos; al migrar cada una se pasa a los nombres nuevos y el alias se borra. ---------- */
+:root {
+  --bg: var(--fondo); --surface: var(--sup-1); --raised: var(--sup-2); --raised-hover: var(--sup-3);
+  --line: var(--linea); --fg: var(--texto); --dim: var(--texto-2); --faint: var(--texto-3);
+  --accent: var(--acento); --accent-hover: color-mix(in oklab, var(--acento) 82%, var(--tinta));
+  --on-accent: var(--sobre-acento);
+  --warn: var(--aviso); --bad: var(--mal); --muted: var(--texto-2);
+  --ease: var(--c-salida);
+}
+
+/* ---------- colores que la app vieja tenía sueltos (Fase 1.1) ---------- */
+:root {
+  --negro: #000; --blanco: #fff;                                          /* medios (video, cámara, visor) y sus velos */
+  --sobre-relleno: color-mix(in oklab, var(--fondo) 80%, black);          /* texto sobre un relleno ok/mal/aviso (antes #13201a, #2a1512) */
+  --sobre-tinta: var(--fondo);                                            /* texto sobre un relleno de tinta (toast) */
+  --codigo-fondo: color-mix(in oklab, var(--fondo) 86%, black);           /* bloques de código y terminal (antes #1c1c1a) */
+  --lamina-fondo: color-mix(in oklab, var(--fondo) 60%, black);           /* paneles hondos (antes #14161a) */
+}

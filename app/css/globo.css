@@ -1,0 +1,217 @@
+/* Globo de consulta rápida (solo con html.globo, es decir con ?globo=1).
+   Dos estados en <html>: gb-compacto (reposo: franja y cuadro de mensaje) y gb-abierto (historial).
+   Colores solo por variables de tokens.css; clases nuevas con prefijo gb-.
+   .burbuja no se usa: ya es otra cosa del chat. */
+
+/* Oculta lo que no pertenece al globo: riel, barra de modos y cabecera/título grande. */
+html.globo .bar { display: none; }
+html.globo #app #nav { display: none; }
+html.globo #app #modo { display: none; }
+/* sin la barra de abajo, el composer toca el borde inferior */
+html.globo #app { padding-bottom: 0; }
+
+/* la ventana nativa es transparente: el panel es #app (liso, redondeado, con borde; sin sombras ni vidrio) */
+html.globo, html.globo body { background: transparent; }
+html.globo #app {
+  border: 1px solid var(--vidrio-linea);
+  border-radius: var(--r-l);
+  background: var(--sup-1);
+  overflow: hidden;
+}
+
+/* franja arriba: 36 px, el título y tres controles (historial, agrandar, cerrar); sin línea (el pozo del composer es la única línea) */
+html.globo .gb-barra {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 36px; flex: none;
+  padding: env(safe-area-inset-top, 0px) var(--e-2) 0 var(--e-4);
+  background: none;
+  overflow: visible;   /* el área de toque de los enlaces mide 40 px y asoma 2 px */
+}
+html.globo .gb-contenido {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+}
+html.globo .gb-titulo {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  font-family: var(--serif);
+  font-size: var(--t-l);
+  line-height: 1;
+  color: var(--texto-2);
+  flex: 1; min-width: 0;
+}
+html.globo .gb-titulo::before {   /* el punto de acento: la marca de Astra, quieta */
+  content: ""; width: var(--e-2); height: var(--e-2); border-radius: var(--r-full);
+  background: var(--acento); flex: none;
+}
+html.globo a.gb-abrir,
+html.globo a.gb-cerrar,
+html.globo button.gb-historial {
+  position: relative;
+  display: grid; place-items: center;
+  gap: var(--e-1);
+  padding: 0;
+  width: 40px; height: 40px;   /* área de toque ≥ 40 (globo_check.js); el círculo visible es de --e-6 */
+  border-radius: var(--r-full); border: 0; background: none; color: var(--texto-3);
+  text-decoration: none;
+  transition: color var(--d-1) var(--c-salida);
+}
+html.globo a.gb-abrir::before,
+html.globo a.gb-cerrar::before,
+html.globo button.gb-historial::before {
+  content: ""; position: absolute;
+  width: var(--e-6); height: var(--e-6);
+  border-radius: var(--r-full); background: transparent;
+  transition: background var(--d-1) var(--c-salida);
+}
+html.globo a.gb-abrir:hover::before,
+html.globo a.gb-cerrar:hover::before,
+html.globo button.gb-historial:hover::before { background: var(--sup-3); }
+html.globo a.gb-abrir:hover,
+html.globo a.gb-cerrar:hover,
+html.globo button.gb-historial:hover {
+  color: var(--texto);
+}
+html.globo a.gb-abrir .i,
+html.globo a.gb-cerrar .i,
+html.globo button.gb-historial .i {
+  width: var(--e-4); height: var(--e-4);   /* 16 px */
+  stroke: currentColor;
+  position: relative; z-index: 1;   /* sobre el círculo de hover (::before absoluto): sin esto lo tapaba y el icono desaparecía */
+}
+html.globo a.gb-abrir .i { transition: transform var(--d-1) var(--c-salida); }
+html.globo button.gb-historial .i { transition: transform var(--d-2) var(--c-salida); }
+html.globo button.gb-historial[aria-expanded="true"] .i { transform: rotate(180deg); }   /* abierto: la flecha apunta arriba ("reducir") */
+html.globo a.gb-abrir:hover .i { transform: rotate(8deg); }   /* "agrandar" se inclina al pasar el mouse */
+
+/* asa: la franja mueve la ventana nativa; sobre los controles sigue siendo un botón */
+html.globo .gb-barra { cursor: grab; user-select: none; -webkit-user-select: none; }
+html.globo .gb-barra:active { cursor: grabbing; }
+html.globo .gb-barra a,
+html.globo .gb-barra button { cursor: pointer; }
+
+/* chat: franja arriba, log que ocupa el medio, composer abajo */
+html.globo #views { overflow: hidden; }
+html.globo #composer {
+  margin: 0 var(--e-2) var(--e-2);
+  padding: 0 var(--e-2);
+  align-items: center;
+  gap: var(--e-1);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-m);
+  background: var(--sup-2);   /* pozo interior: la única línea adentro del panel */
+  box-shadow: none;
+  flex: none;
+  transition: border-color var(--d-2) var(--c-salida), background var(--d-2) var(--c-salida);
+}
+/* cascara-vidrio.css apaga el radio de las esquinas superiores cuando #av-sistema está presente;
+   este override (especificidad mayor y carga posterior) lo recupera solo en el globo. */
+html.globo #app #composer.composer {
+  border-top-left-radius: var(--r-m);
+  border-top-right-radius: var(--r-m);
+}
+html.globo.gb-compacto #composer { flex: 1; }                                     /* reposo: 112 = 36 + 68 + 8 */
+html.globo.gb-abierto #composer { min-height: calc(var(--e-6) + var(--e-6) + var(--e-1)); }   /* abierto: el mismo alto */
+html.globo #msg:focus,
+html.globo #msg:focus-visible { outline: none; }   /* sin anillo en el textarea: el pozo se tiñe, nada más */
+html.globo #composer:focus-within {
+  border-color: color-mix(in oklab, var(--acento) 45%, var(--linea));
+  background: var(--sup-3);
+  box-shadow: none;
+}
+html.globo #composer textarea {
+  min-height: var(--e-6);
+  padding-block: var(--e-1);
+  font-family: var(--sans);
+  font-size: var(--t-m);
+}
+html.globo #composer textarea::placeholder { color: var(--texto-3); }
+/* la regla de celular de componentes.css (<= 819 px) agranda estos a 44: el globo mide 400 y la hereda */
+html.globo .composer .icon-btn,
+html.globo .composer .dict-btn,
+html.globo .composer .conv-btn,
+html.globo .send { width: var(--e-6); height: var(--e-6); }
+html.globo .composer .icon-btn,
+html.globo .composer .dict-btn,
+html.globo .composer .conv-btn { color: var(--texto-3); }   /* fantasma */
+html.globo .composer .icon-btn:hover,
+html.globo .composer .dict-btn:hover,
+html.globo .composer .conv-btn:hover { background: var(--sup-3); color: var(--texto); }
+/* enviar: único primario. El relleno de acento va en el ::before; vacío el cuadro, queda el ícono fantasma. */
+html.globo #btn-send {
+  position: relative;
+  background: none;
+  color: var(--sobre-acento);
+  box-shadow: none;
+}
+html.globo #btn-send .i { position: relative; }   /* el ícono pinta arriba del ::before */
+html.globo #btn-send::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: var(--r-full); background: var(--acento);
+  transition: opacity var(--d-2) var(--c-resorte), transform var(--d-2) var(--c-resorte);
+}
+html.globo #composer:has(#msg:placeholder-shown) #btn-send { color: var(--texto-3); }
+html.globo #composer:has(#msg:placeholder-shown) #btn-send::before {
+  opacity: 0; transform: scale(.6);
+  transition: opacity var(--d-1) var(--c-entrada), transform var(--d-1) var(--c-entrada);
+}
+html.globo #btn-send[disabled] { opacity: 1; }   /* el fantasma lo da el color, no el [disabled] del chat */
+html.globo #btn-send { transition: transform var(--d-1) var(--c-salida); }
+html.globo #btn-send:hover:not(:disabled) { transform: scale(1.06); }
+
+/* una consulta rápida no necesita las pestañas ni los filtros del chat: queda la conversación */
+html.globo #v-chat .hilos { display: none; }
+
+/* reposo (400×112): la franja y el cuadro de mensaje; nada de historial, chips ni píldoras */
+html.globo.gb-compacto #views,
+html.globo.gb-compacto #log,
+html.globo.gb-compacto #sugeridos,
+html.globo.gb-compacto #pill,
+html.globo.gb-compacto #tira,
+html.globo.gb-compacto #av-sistema,
+html.globo.gb-compacto #cita,
+html.globo.gb-compacto #sug-cmd { display: none; }
+/* chat.css muestra los chips con #app:has(#msg:focus) #sugeridos:not([hidden]) (peso 3,2,0) y el globo enfoca #msg al abrir: sin !important ganaban ellos */
+html.globo.gb-compacto #app #sugeridos { display: none !important; }
+
+/* abierto (400×560): el historial se funde arriba bajo la franja; burbujas y chips con la línea del pozo */
+html.globo #log {
+  padding-inline: var(--e-4);
+  padding-bottom: var(--e-2);
+}
+/* El que hace scroll es #v-chat (no #log, que mide todo el historial). Ya trae un mask para la barra del chat grande con --franja: 52px:
+   a los 52 px pasaba de opaco a transparente en seco y cruzaba la primera burbuja con una raya. En el globo no hay esa barra:
+   con --franja: 0 queda solo el fundido de 20 px bajo la franja de 36 px, y no hace falta otro mask. */
+html.globo #v-chat { --franja: 0px; scrollbar-width: auto; scrollbar-color: auto; }   /* base.css pone scrollbar-width: thin en todo, y con eso Chromium ignora ::-webkit-scrollbar */
+/* barra de scroll fina, sin las flechas de Windows */
+html.globo #v-chat::-webkit-scrollbar { width: var(--e-2); }
+html.globo #v-chat::-webkit-scrollbar-track { background: transparent; }
+html.globo #v-chat::-webkit-scrollbar-thumb { background: var(--linea-fuerte); border-radius: var(--r-full); }
+html.globo #v-chat::-webkit-scrollbar-button { display: none; }
+html.globo #log .msg { max-width: 88%; }
+html.globo #log .burbuja { background: var(--sup-2); border-color: var(--linea); }   /* sin blur, el vidrio se ve plano */
+html.globo #log .msg.me > .burbuja { background: var(--acento-suave); }   /* solo la burbuja: .msg.me es la fila entera y quedaba un rectángulo detrás */
+html.globo #sugeridos {
+  padding: 0 var(--e-4) var(--e-2);
+  -webkit-mask-image: linear-gradient(90deg, black calc(100% - var(--e-6)), transparent);   /* se nota que hay más, no parece cortado */
+  mask-image: linear-gradient(90deg, black calc(100% - var(--e-6)), transparent);
+}
+html.globo #sugeridos .sug {
+  height: var(--e-6); min-height: var(--e-6);
+  font-size: var(--t-s);
+  background: var(--sup-2);
+  border-color: var(--linea);
+  border-radius: var(--r-full);
+}
+
+/* Con prefers-reduced-motion los tokens valen 1 ms (tokens.css línea 100). El globo anima igual, como
+   Element.animate en globo.js: se copian los valores nominales de tokens.css (los mismos de NOMINAL). */
+@media (prefers-reduced-motion: reduce) {
+  html.globo { --d-1: 110ms; --d-2: 190ms; --d-3: 320ms; }
+}
+
+/* sin fondo animado ni orbe: superficie lisa y quieta (consulta rápida, poco invasiva) */
+html.globo #vida, html.globo .orbe-sitio, html.globo #orbe-fondo, html.globo .ov-capa,
+html.globo #orbe-bar, html.globo .marca { display: none; }
+html.globo *, html.globo *::before, html.globo *::after { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* reposo: solo la franja y el cuadro de mensaje; las sugerencias aparecen al abrir */
+html.globo.gb-compacto #sugeridos { display: none; }

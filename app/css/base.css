@@ -1,0 +1,37 @@
+/* Astra: app de pantalla completa, oscura. Chat al centro; barra de pestañas abajo para Panel, Avisos y Ajustes. */
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("/fonts/geist-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/instrument-serif-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }   /* OFL; vendorizada 2026-11-17 con OK del dueño */
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url("/fonts/geist-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { position: fixed; inset: 0; width: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent); overscroll-behavior: none;
+}
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--fg); }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus:not(:focus-visible) { outline: none; }
+[hidden] { display: none !important; }
+.row, .msg, .avisos-row { font-variant-numeric: tabular-nums; }
+.sprite { position: absolute; }
+.oculto { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sin-js { padding: 24px; text-align: center; color: var(--dim); }
+
+/* escena viva detrás de todo (fondo.js): un lienzo fijo; los colores de cada escena salen del tema (hex por var(), que el canvas lee) */
+.escena { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--z-escena); display: block; pointer-events: none; }
+html.sin-fondo .escena { display: none; }
+html[data-velo="5"] #vida { opacity: .3; }   /* Buen día: las líneas del horizonte no cruzan texto ni tarjetas (noche y día) */
+/* #vida-sonda: un nodo oculto con los mismos tokens que el lienzo, para leer los colores FINALES de una luz mientras la página aún se funde (fondo.js) */
+#vida, #vida-sonda { --vida-fondo: var(--fondo); --vida-tinta: var(--tinta); --vida-luz: var(--luz); --vida-acento: var(--acento); }
+#vida-sonda { display: none; }
+#vida[data-escena="senal"], #vida[data-escena="bruma"], #vida-sonda[data-escena="senal"], #vida-sonda[data-escena="bruma"] { --vida-luz: var(--acento); }
+/* tema horizonte, bruma: la luz, el acento y la tinta salen de los colores del tema hundidos en el fondo (de noche: los mismos tonos de siempre; de día: el mismo mezclado sobre el papel). Mezcla en srgb: el canvas la lee ya resuelta */
+html[data-tema="horizonte"] #vida[data-escena="bruma"], html[data-tema="horizonte"] #vida-sonda[data-escena="bruma"] { --vida-luz: color-mix(in srgb, var(--fondo) 82%, var(--acento)); --vida-acento: color-mix(in srgb, var(--fondo) 70%, var(--acento)); --vida-tinta: color-mix(in srgb, var(--fondo) 80%, var(--tinta)); }
