@@ -15,9 +15,8 @@ from datetime import datetime, timedelta, timezone
 import clips
 import pcs
 
-MAX_FALLOS, VENTANA_FALLOS, MAX_FALLOS_TOTAL = 5, 900, 20   # por IP / en total, dentro de VENTANA_FALLOS segundos
+MAX_FALLOS, VENTANA_FALLOS = 5, 900   # por IP, dentro de VENTANA_FALLOS segundos
 _fallos = {}     # ip -> [instantes]
-_fallos_total = []
 _decir = lambda *a, **k: None   # noqa: E731
 AR = timezone(timedelta(hours=-3))
 
@@ -38,9 +37,8 @@ def verificar(clave, guardado):
 
 def _bloqueado(ip):
     ahora = time.time()
-    _fallos_total[:] = [t for t in _fallos_total if ahora - t < VENTANA_FALLOS]
     _fallos[ip] = [t for t in _fallos.get(ip, []) if ahora - t < VENTANA_FALLOS]
-    return len(_fallos[ip]) >= MAX_FALLOS or len(_fallos_total) >= MAX_FALLOS_TOTAL
+    return len(_fallos[ip]) >= MAX_FALLOS
 
 
 def nombre_clip(carpeta):

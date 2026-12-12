@@ -420,7 +420,7 @@ assert pedir("GET", "/api/term/auth", cookie=cookie2, extra=ws)[0] == 403       
 assert pedir("GET", "/api/term/auth", cookie=cookie3, extra={"X-Forwarded-Uri": "/term/"})[0] == 200
 
 # --- código del autenticador (TOTP): contraseña + código abre la terminal sin passkey ---
-panel_web._fallos.clear(); panel_web._fallos_total.clear()    # los tests de arriba ya llenaron el freno global
+panel_web._fallos.clear()    # los tests de arriba ya llenaron el freno global
 st, r, d = pedir("POST", "/api/login", {"clave": CLAVE}, ip="8.8.8.8")
 cookie_t, csrf_t = cookies(r), d["csrf"]
 ST = dict(cookie=cookie_t, csrf=csrf_t)
@@ -443,7 +443,7 @@ assert pedir("GET", "/api/term/lista", cookie=cookie_u)[0] == 403               
 assert pedir("POST", "/api/totp/verificar", {"codigo": app_web.totp_codigo(secreto, paso)}, cookie=cookie_u, csrf=csrf_u)[0] == 401   # el mismo código no sirve dos veces
 assert pedir("POST", "/api/totp/verificar", {"codigo": app_web.totp_codigo(secreto, paso + 1)}, cookie=cookie_u, csrf=csrf_u)[0] == 200
 assert pedir("GET", "/api/term/lista", cookie=cookie_u)[0] == 200
-panel_web._fallos.clear(); panel_web._fallos_total.clear()    # que mis fallos de prueba no frenen los tests que siguen
+panel_web._fallos.clear()    # que mis fallos de prueba no frenen los tests que siguen
 assert pedir("GET", "/api/term/auth", cookie=cookie, extra={"X-Forwarded-Uri": "/term/"})[0] == 403
 assert pedir("GET", f"/api/term/vigente?t={tag}&s=pca-2")[0] == 200
 assert pedir("GET", f"/api/term/vigente?t={tag}&s=pca-2", ip="1.2.3.4")[0] == 403                    # por Caddy no

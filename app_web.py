@@ -530,7 +530,6 @@ def _entrar(h, credencial=None, usuario=DUENO):
 
 def _fallo(ip, h):
     panel_web._fallos.setdefault(ip, []).append(time.time())
-    panel_web._fallos_total.append(time.time())
     if len(panel_web._fallos[ip]) == panel_web.MAX_FALLOS:
         threading.Thread(target=lambda: _decir(f"App: {panel_web.MAX_FALLOS} intentos fallidos desde {ip}. Bloqueada 15 min."), daemon=True).start()
 
