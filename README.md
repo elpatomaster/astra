@@ -4,6 +4,17 @@ Asistente personal de un solo dueño, servido como **app web instalable (PWA)**:
 
 > **Cómo se hizo.** Astra se desarrolló con asistentes de IA (Claude y Gemini) dirigidos por el autor, que definió la arquitectura, los requisitos y las decisiones de seguridad, y revisó y probó los cambios. El código está cubierto por pruebas automáticas que se incluyen aquí.
 
+## Capturas
+
+<p>
+<img src="docs/capturas/login.png" width="23%" alt="Login">
+<img src="docs/capturas/chat.png" width="23%" alt="Chat">
+<img src="docs/capturas/code.png" width="23%" alt="Code: pide huella o código">
+<img src="docs/capturas/pizarron.png" width="23%" alt="Pizarrón de agentes">
+</p>
+
+Capturas de esta misma copia corriendo en local (con los módulos omitidos como stubs): login, chat que repite lo escrito, la sección Code pidiendo segundo factor y el Pizarrón de agentes vacío.
+
 ## Qué incluye (y qué hace de verdad)
 
 | Pieza | Archivo | Qué hace |
@@ -56,4 +67,4 @@ El servidor es el dueño de la base. Las PCs se hablan con él por una red priva
 
 - Proyecto de uso personal: no hay garantías ni soporte.
 - Las pruebas de `pcs.py` no se incluyen (dependen del módulo de clips omitido).
-- Licencia MIT (ver `LICENSE`).
+- No hay licencia declarada todavía: sin licencia, todos los derechos quedan reservados al autor.
