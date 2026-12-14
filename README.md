@@ -67,4 +67,4 @@ El servidor es el dueño de la base. Las PCs se hablan con él por una red priva
 
 - Proyecto de uso personal: no hay garantías ni soporte.
 - Las pruebas de `pcs.py` no se incluyen (dependen del módulo de clips omitido).
-- No hay licencia declarada todavía: sin licencia, todos los derechos quedan reservados al autor.
+- Licencia: MIT (ver `LICENSE`).
