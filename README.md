@@ -6,14 +6,14 @@ Asistente personal de un solo dueño, servido como **app web instalable (PWA)**:
 
 ## Capturas
 
+<img src="docs/capturas/conversacion-real.png" alt="Conversación con Astra sobre pendientes y recordatorios" width="100%">
+
 <p>
-<img src="docs/capturas/login.png" width="23%" alt="Login">
-<img src="docs/capturas/chat.png" width="23%" alt="Chat">
-<img src="docs/capturas/code.png" width="23%" alt="Code: pide huella o código">
-<img src="docs/capturas/pizarron.png" width="23%" alt="Pizarrón de agentes">
+<img src="docs/capturas/inicio-real.png" width="49%" alt="Inicio de Astra con recordatorio y estado de equipos">
+<img src="docs/capturas/code-real.png" width="49%" alt="Vista Code de Astra">
 </p>
 
-Capturas de esta misma copia corriendo en local (con los módulos omitidos como stubs): login, chat que repite lo escrito, la sección Code pidiendo segundo factor y el Pizarrón de agentes vacío.
+Capturas de la app personal en producción, que evoluciona por separado de esta extracción pública. Para proteger datos personales, se recortaron y se sustituyeron el recordatorio y la conversación por ejemplos ilustrativos. La vista Code pertenece al proyecto completo y su funcionalidad no está incluida en este repositorio.
 
 ## Qué incluye (y qué hace de verdad)
 
